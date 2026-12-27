@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unity",
+  "version": "0.1.6",
+  "description": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
+  "author": {
+    "name": "Z.ai"
+  },
+  "license": "SEE THIRD_PARTY_NOTICES.md",
+  "keywords": [
+    "unity",
+    "unity-cli",
+    "unity-editor",
+    "unity-pipeline",
+    "csharp",
+    "gamedev",
+    "z.ai"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Unity CLI (Z.ai)",
+        "shortDescription": "检查 Unity 环境、编辑场景和调试 C# 脚本",
+        "longDescription": "检查 Unity CLI、编辑器版本和项目的 Pipeline 连接。使用命令行操作 Unity 场景和资源，编写 C# 脚本，运行和调试游戏原型。插件包含环境检查脚本，需另行准备 Unity CLI 和匹配项目的编辑器。",
+        "developerName": "Z.ai",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "只读检查当前项目的 Unity CLI、编辑器版本和 Pipeline 连接状态。",
+          "列出当前 Unity 项目已打开的场景和层级中的根对象。",
+          "检查 Unity 控制台中的 C# 编译错误，定位原因并给出修复建议。"
+        ],
+        "logo": "./assets/unity.png",
+        "composerIcon": "./assets/unity.png"
+      }
+    }
+  }
+}

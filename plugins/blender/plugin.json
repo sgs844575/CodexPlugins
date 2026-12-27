@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "blender",
+  "version": "0.4.1",
+  "description": "Use the official Blender CLI to install or locate Blender, model in visible desktop iterations, and inspect images before refining the same project.",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "homepage": "https://www.blender.org",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "blender",
+    "blender-cli",
+    "3d",
+    "render",
+    "bpy",
+    "gltf",
+    "batch",
+    "automation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Blender",
+        "shortDescription": "用 Blender 建模、检查预览并批量渲染",
+        "longDescription": "检查本机 Blender 环境，使用内置命令行和 bpy 创建或编辑场景。在桌面窗口中查看模型，根据渲染预览调整同一个 .blend 项目。也可按要求在后台批量渲染或转换格式。",
+        "developerName": "Z.ai",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查本机 Blender 的安装路径和版本，验证 bpy 能否运行。",
+          "用 Blender 做一只低多边形小乌龟，检查渲染预览后保存项目。",
+          "用 Blender 将当前目录下的 .blend 文件批量导出为 GLB，保留原文件。"
+        ],
+        "logo": "./assets/blender.png",
+        "composerIcon": "./assets/blender.png"
+      }
+    }
+  }
+}

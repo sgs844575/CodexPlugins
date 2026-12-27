@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dnspy-mcp",
+  "version": "0.1.0",
+  "description": "Decompile, browse, analyze and edit managed .NET assemblies in Codex with the bundled dnSpy.Mcp server on Windows.",
+  "author": {
+    "name": "dnSpyEx / dnSpy.Mcp contributors"
+  },
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/dnSpyEx/dnSpy",
+  "keywords": [
+    "dnspy",
+    "decompiler",
+    "dotnet",
+    "il",
+    "assembly",
+    "reverse-engineering"
+  ],
+  "repository": "https://github.com/sgs844575/ZCodePlugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "dnSpy MCP",
+        "shortDescription": "反编译、分析和编辑 .NET 程序集",
+        "longDescription": "在 Windows 上浏览 .NET DLL 和 EXE，查看 C#、IL 或 VB 代码，查找引用和派生类型，导出项目或编辑程序集副本。内置 dnSpy.Mcp 和运行依赖，使用本机 .NET Framework 4.8。",
+        "developerName": "dnSpyEx / dnSpy.Mcp contributors",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "用 dnSpy 列出这个 .NET 程序集中的命名空间和公开类型。",
+          "把我选中的方法反编译成 C#，并列出调用它的位置。",
+          "找出这个 .NET 项目中实现指定接口的类型，说明它们的继承关系。"
+        ],
+        "logo": "./assets/dnspy.png",
+        "composerIcon": "./assets/dnspy.png"
+      }
+    }
+  }
+}
