@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kling-ai",
+  "version": "1.0.0",
+  "description": "通过 kling.ai 官方 MCP 编写生成提示词、安排分镜、检查素材和额度，提交经确认的任务。",
+  "author": {
+    "name": "Kling AI",
+    "url": "https://kling.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://kling.ai/app/mcp/guide",
+  "keywords": [
+    "kling",
+    "kling-ai",
+    "kling-4.5-preview",
+    "video",
+    "image",
+    "audio",
+    "motion-control",
+    "omni-ref",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "可灵 AI · 国际站",
+        "shortDescription": "使用国际站制作图片、视频和音频",
+        "longDescription": "通过 kling.ai 官方 MCP 编写生成提示词、安排分镜、检查素材和额度，提交经确认的任务。",
+        "developerName": "Kling AI",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "为这组素材编写三镜头的视频提示词，只做分镜，不提交任务。"
+        ],
+        "logo": "./assets/kling-ai.png",
+        "composerIcon": "./assets/kling-ai.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "cloudbase-skills",
+  "version": "0.1.0",
+  "description": "通过 CloudBase 开发指南及 MCP 管理 Web、微信小程序、数据库、云函数、云托管、存储和 AI 项目。",
+  "author": {
+    "name": "TencentCloudBase",
+    "url": "https://github.com/TencentCloudBase/cloudbase-skills"
+  },
+  "keywords": [
+    "cloudbase",
+    "tencent-cloud",
+    "wechat",
+    "serverless",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "腾讯云 CloudBase",
+    "shortDescription": "开发小程序、云函数和云数据库",
+    "longDescription": "通过 CloudBase 开发指南及 MCP 管理 Web、微信小程序、数据库、云函数、云托管、存储和 AI 项目。",
+    "developerName": "TencentCloudBase",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查当前 CloudBase 项目的环境配置，列出发布前要确认的事项。"
+    ],
+    "logo": "./assets/cloudbase-skills.png",
+    "composerIcon": "./assets/cloudbase-skills.png"
+  }
+}

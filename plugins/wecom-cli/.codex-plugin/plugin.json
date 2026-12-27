@@ -1,0 +1,39 @@
+{
+  "name": "wecom-cli",
+  "version": "0.1.1",
+  "description": "用企业微信 CLI 检查本地配置、扫码登录和资源权限，处理消息、文档、表格、邮件和日历。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/WecomTeam/wecom-cli",
+  "repository": "https://github.com/WecomTeam/wecom-cli",
+  "keywords": [
+    "wecom",
+    "wechat-work",
+    "wecom-cli",
+    "message",
+    "docs",
+    "sheets",
+    "calendar",
+    "todo"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "企业微信 CLI",
+    "shortDescription": "管理企微消息、文档、表格和日历",
+    "longDescription": "用企业微信 CLI 检查本地配置、扫码登录和资源权限，处理消息、文档、表格、邮件和日历。",
+    "developerName": "Z.ai",
+    "category": "Communication",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查企业微信 CLI 是否就绪，列出当前可用的日历。"
+    ],
+    "logo": "./assets/wecom-cli.png",
+    "composerIcon": "./assets/wecom-cli.png"
+  }
+}

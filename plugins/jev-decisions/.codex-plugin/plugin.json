@@ -1,0 +1,34 @@
+{
+  "name": "jev-decisions",
+  "version": "0.1.0",
+  "description": "通过社区 jev-mcp 调用 TypeSafe，核对断言、筛查不可信文本、批量分类和比较不同候选项。",
+  "author": {
+    "name": "kittimzhe",
+    "url": "https://github.com/kittimzhe"
+  },
+  "keywords": [
+    "jev",
+    "judgment",
+    "decision",
+    "guardrails",
+    "mcp",
+    "verification"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Jev Decisions",
+    "shortDescription": "对照证据核实结论并比较候选项",
+    "longDescription": "通过社区 jev-mcp 调用 TypeSafe，核对断言、筛查不可信文本、批量分类和比较不同候选项。",
+    "developerName": "kittimzhe",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "根据这组已公开的证据，逐条检查摘要中的结论是否有依据。"
+    ],
+    "logo": "./assets/jev-decisions.png",
+    "composerIcon": "./assets/jev-decisions.png"
+  }
+}

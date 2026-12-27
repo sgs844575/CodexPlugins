@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "typst": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/start.mjs"
+      ]
+    }
+  }
+}

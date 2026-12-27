@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "autoresearch": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/server.ts"
+      ],
+      "env_vars": [
+        "AR_MAX_ITERATIONS",
+        "AR_BENCHMARK_TIMEOUT_MS",
+        "AR_CHECKS_TIMEOUT_MS"
+      ],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 900
+    }
+  }
+}

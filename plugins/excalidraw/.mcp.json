@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "excalidraw": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/start.mjs"
+      ]
+    }
+  }
+}

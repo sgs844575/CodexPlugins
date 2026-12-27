@@ -1,0 +1,38 @@
+{
+  "name": "hyper3d-rodin",
+  "version": "0.1.1",
+  "description": "通过 Hyper3D 的独立 MCP 服务准备文生或图生三维模型，拆分部件、跟踪进度并下载结果。",
+  "author": {
+    "name": "Deemos",
+    "url": "https://hyper3d.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://hyper3d.ai",
+  "keywords": [
+    "hyper3d",
+    "rodin",
+    "3d",
+    "text-to-3d",
+    "image-to-3d",
+    "bang",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Hyper3D Rodin",
+    "shortDescription": "创建、拆分和下载三维模型",
+    "longDescription": "通过 Hyper3D 的独立 MCP 服务准备文生或图生三维模型，拆分部件、跟踪进度并下载结果。",
+    "developerName": "Deemos",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查 Rodin 是否已连接，评估从参考图生成模型的费用，先不提交。"
+    ],
+    "logo": "./assets/hyper3d-rodin.png",
+    "composerIcon": "./assets/hyper3d-rodin.png"
+  }
+}

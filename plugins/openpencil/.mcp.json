@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "design": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/start.mjs"
+      ]
+    }
+  }
+}

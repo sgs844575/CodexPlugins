@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "lark-cli",
+  "version": "0.1.2",
+  "description": "配置 Lark CLI 和 OAuth 授权，管理飞书或 Lark 的文档、电子表格、多维表格、日历和消息。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/larksuite/cli",
+  "repository": "https://github.com/larksuite/cli",
+  "keywords": [
+    "feishu",
+    "lark",
+    "lark-cli",
+    "docs",
+    "sheets",
+    "base",
+    "calendar",
+    "messaging"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "飞书与 Lark CLI",
+        "shortDescription": "查询文档、表格、日历和消息",
+        "longDescription": "配置 Lark CLI 和 OAuth 授权，管理飞书或 Lark 的文档、电子表格、多维表格、日历和消息。",
+        "developerName": "Z.ai",
+        "category": "Communication",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查当前飞书账号和日历权限，列出今天的日程。"
+        ],
+        "logo": "./assets/lark-cli.png",
+        "composerIcon": "./assets/lark-cli.png"
+      }
+    }
+  }
+}

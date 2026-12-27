@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sources": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/sources.mjs"
+      ],
+      "env": {
+        "FINANCE_DATA": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

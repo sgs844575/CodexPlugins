@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "anet": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/anet.mjs"
+      ],
+      "env_vars": [
+        "ANET_PLUGIN_BIN",
+        "ANET_PLUGIN_IDENTITY"
+      ],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 900
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "legal",
+  "version": "0.4.2",
+  "description": "使用美国联邦、欧盟、日本和香港公开法源及提供的文档辅助检索、复核引用和审阅合同。未接入 ZCode 商业数据库。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "legal",
+    "law",
+    "contract",
+    "global",
+    "legal research",
+    "法律",
+    "法务",
+    "合同审查"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "法律研究（公开法源）",
+        "shortDescription": "使用公开法源比对条文和审阅文书",
+        "longDescription": "使用美国联邦、欧盟、日本和香港公开法源及提供的文档辅助检索、复核引用和审阅合同。未接入 ZCode 商业数据库。",
+        "developerName": "Z.ai",
+        "category": "Education & Research",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "核对这份文件中引用的欧盟法规，列出公开原文和适用日期。"
+        ],
+        "logo": "./assets/legal.png",
+        "composerIcon": "./assets/legal.png"
+      }
+    }
+  }
+}

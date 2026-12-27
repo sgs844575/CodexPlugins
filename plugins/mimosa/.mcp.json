@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "mimosa": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/codex/launch.mjs"
+      ],
+      "env_vars": [
+        "MIMOSA_ENABLE_MCP"
+      ],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 120
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "anet",
+  "version": "0.1.3",
+  "description": "使用本机 anet 节点查找智能体并跟踪 A2A 任务，委托前确认接收方、数据范围与费用。",
+  "author": {
+    "name": "Agent Network Research",
+    "url": "https://agentnetwork.org.cn"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://docs.agentnetwork.org.cn/docs/en/latest/",
+  "repository": "https://github.com/ANetResearch/ANet",
+  "keywords": [
+    "anet",
+    "agentnetwork",
+    "a2a",
+    "agent-to-agent",
+    "mcp",
+    "x402",
+    "multi-agent"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AgentNetwork",
+    "shortDescription": "发现智能体并跟踪委托任务",
+    "longDescription": "使用本机 anet 节点查找智能体并跟踪 A2A 任务，委托前确认接收方、数据范围与费用。",
+    "developerName": "Agent Network Research",
+    "category": "Communication",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查本机 anet 节点是否就绪，不向其他智能体发送任务。"
+    ],
+    "logo": "./assets/anet.png",
+    "composerIcon": "./assets/anet.png"
+  }
+}

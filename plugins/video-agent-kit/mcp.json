@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "video-edit": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-B",
+        "-X",
+        "utf8",
+        "${PLUGIN_ROOT}/mcp/video_edit_server.py"
+      ]
+    }
+  }
+}

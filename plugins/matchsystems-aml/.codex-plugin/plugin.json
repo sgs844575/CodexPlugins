@@ -1,0 +1,34 @@
+{
+  "name": "matchsystems-aml",
+  "version": "0.1.0",
+  "description": "通过 Match Systems 查询链上地址或交易的风险评分和类别，按接口返回的依据整理报告。",
+  "author": {
+    "name": "Match Systems",
+    "url": "https://matchsystems.com"
+  },
+  "homepage": "https://matchsystems.com",
+  "keywords": [
+    "aml",
+    "blockchain",
+    "risk",
+    "compliance",
+    "crypto"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Match Systems AML",
+    "shortDescription": "查询钱包地址和交易风险报告",
+    "longDescription": "通过 Match Systems 查询链上地址或交易的风险评分和类别，按接口返回的依据整理报告。",
+    "developerName": "Match Systems",
+    "category": "Finance",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "说明查询一笔以太坊交易需要提供哪些公开信息，暂不提交查询。"
+    ],
+    "logo": "./assets/matchsystems-aml.png",
+    "composerIcon": "./assets/matchsystems-aml.png"
+  }
+}

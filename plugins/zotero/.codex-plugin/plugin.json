@@ -1,0 +1,27 @@
+{
+  "name": "zotero",
+  "version": "0.2.2",
+  "description": "通过本机 Zotero 接口查找条目、核对元数据，并整理文献引用。",
+  "author": {
+    "name": "ZCode"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Zotero",
+    "shortDescription": "在本地文献库中检索条目和引用",
+    "longDescription": "通过本机 Zotero 接口查找条目、核对元数据，并整理文献引用。",
+    "developerName": "ZCode",
+    "category": "Education & Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "从 Zotero 中查找最近添加的论文，列出题名和年份。"
+    ],
+    "logo": "./assets/zotero.png",
+    "composerIcon": "./assets/zotero.png"
+  }
+}

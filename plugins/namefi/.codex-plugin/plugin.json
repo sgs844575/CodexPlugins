@@ -1,0 +1,46 @@
+{
+  "name": "namefi",
+  "version": "1.0.1",
+  "description": "使用 Namefi 查询域名和报价，管理 DNS 记录、动态 DNS、HTTPS 及流量路由。",
+  "author": {
+    "name": "Namefi by D3Serve Labs Inc.",
+    "url": "https://namefi.io"
+  },
+  "license": "MIT",
+  "homepage": "https://namefi.io",
+  "repository": "https://github.com/d3servelabs/namefi-zcode-plugins",
+  "keywords": [
+    "domains",
+    "dns",
+    "domain-registration",
+    "namefi",
+    "web3",
+    "mcp",
+    "dynamic-dns",
+    "dyndns",
+    "nat",
+    "port-forwarding",
+    "https",
+    "reverse-proxy",
+    "caddy",
+    "traefik"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Namefi",
+    "shortDescription": "查询域名并管理 DNS 和动态解析",
+    "longDescription": "使用 Namefi 查询域名和报价，管理 DNS 记录、动态 DNS、HTTPS 及流量路由。",
+    "developerName": "Namefi by D3Serve Labs Inc.",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "查询这个域名的注册状态和报价，不购买也不修改 DNS。"
+    ],
+    "logo": "./assets/namefi.png",
+    "composerIcon": "./assets/namefi.png"
+  }
+}

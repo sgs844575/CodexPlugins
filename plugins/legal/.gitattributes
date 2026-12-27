@@ -1,0 +1,4 @@
+# The four upstream servers verify the original bundle bytes on startup.
+legal-mcp/** -text !eol
+# Minified, prebuilt PDFium loader. Its exact upstream bytes include whitespace.
+legal-mcp/eu-official/vendor/clawpdf/dist/vendor/pdfium.esm.js -diff

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "godot",
+  "version": "0.4.0",
+  "description": "在本地项目中定位 Godot、打开原版编辑器、迭代场景和脚本，并按需运行项目检查结果。",
+  "author": {
+    "name": "ZCode"
+  },
+  "license": "MIT",
+  "homepage": "https://godotengine.org",
+  "keywords": [
+    "godot",
+    "godot-cli",
+    "game",
+    "3d",
+    "gdscript",
+    "native"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Godot CLI",
+        "shortDescription": "在桌面编辑器中开发和预览 Godot 项目",
+        "longDescription": "在本地项目中定位 Godot、打开原版编辑器、迭代场景和脚本，并按需运行项目检查结果。",
+        "developerName": "ZCode",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "查找本机 Godot，打开当前项目并检查主场景。"
+        ],
+        "logo": "./assets/godot.png",
+        "composerIcon": "./assets/godot.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "mimosa",
+  "version": "1.0.4",
+  "description": "针对已授权的本地项目使用 Mimosa 复核代码变更。由用户选择检查时机，不默认启用全局拦截。",
+  "author": {
+    "name": "Mimosa"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "code-scanning",
+    "hooks",
+    "mcp",
+    "sdlc"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Mimosa",
+    "shortDescription": "在本地显式检查代码变更",
+    "longDescription": "针对已授权的本地项目使用 Mimosa 复核代码变更。由用户选择检查时机，不默认启用全局拦截。",
+    "developerName": "Mimosa",
+    "category": "Security",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "检查 Mimosa 的运行条件，不安装或执行扫描引擎。"
+    ],
+    "logo": "./assets/mimosa.png",
+    "composerIcon": "./assets/mimosa.png"
+  }
+}

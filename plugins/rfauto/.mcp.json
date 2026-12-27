@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "rfauto": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-X",
+        "utf8",
+        "${PLUGIN_ROOT}/scripts/serve_mcp.py"
+      ],
+      "env_vars": [
+        "RFAUTO_PYTHON",
+        "RFAUTO_SRC",
+        "RFAUTO_PLUGIN_DATA"
+      ],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 120
+    }
+  }
+}

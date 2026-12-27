@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cloudflare-clef",
+  "version": "0.3.0",
+  "description": "通过 Cloudflare Workers AI 的 CLEF 模型评估候选项并获取结构化结论，使用本机凭据配置。",
+  "author": {
+    "name": "Ported from OpenClaw openclaw-cloudflare-clef 0.1.3"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Cloudflare CLEF",
+        "shortDescription": "使用 CLEF 对候选项进行结构化评估",
+        "longDescription": "通过 Cloudflare Workers AI 的 CLEF 模型评估候选项并获取结构化结论，使用本机凭据配置。",
+        "developerName": "Ported from OpenClaw openclaw-cloudflare-clef 0.1.3",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "检查 CLEF 的连接准备情况，暂不发送候选数据。"
+        ],
+        "logo": "./assets/cloudflare-clef.png",
+        "composerIcon": "./assets/cloudflare-clef.png"
+      }
+    }
+  }
+}

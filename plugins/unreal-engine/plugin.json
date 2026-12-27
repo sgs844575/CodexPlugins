@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unreal-engine",
+  "version": "0.1.3",
+  "description": "通过本机 Unreal Editor 的 MCP 服务发现工具集，检查关卡、场景对象和蓝图，在操作前核对目标工程。",
+  "author": {
+    "name": "Z.ai"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Unreal Engine",
+        "shortDescription": "在本机虚幻编辑器中搭建关卡和蓝图",
+        "longDescription": "通过本机 Unreal Editor 的 MCP 服务发现工具集，检查关卡、场景对象和蓝图，在操作前核对目标工程。",
+        "developerName": "Z.ai",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查本机 Unreal Editor 的 MCP 连接，只读取当前项目及关卡名称。"
+        ],
+        "logo": "./assets/unreal-engine.png",
+        "composerIcon": "./assets/unreal-engine.png"
+      }
+    }
+  }
+}

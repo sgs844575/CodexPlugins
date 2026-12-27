@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kling-ai-cn": {
+      "url": "https://klingai.com/mcp/plugin",
+      "tool_timeout_sec": 90
+    }
+  }
+}

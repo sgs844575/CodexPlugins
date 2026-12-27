@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/start.mjs"
+      ]
+    }
+  }
+}

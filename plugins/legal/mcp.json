@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "legal-us-federal": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "us-federal"
+      ]
+    },
+    "legal-eu-official": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "eu-official"
+      ]
+    },
+    "legal-jp-egov": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "jp-egov"
+      ]
+    },
+    "legal-hk-official": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "hk-official"
+      ],
+      "env": {
+        "LEGAL_MCP_CACHE_DIR": "${PLUGIN_DATA}/hk-official-cache"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "carbonstop-ccdb",
+  "version": "1.0.0",
+  "description": "通过 CCDB 查询电力、燃料、原材料和运输排放因子，按地区、年份、单位及系统边界比较来源。",
+  "author": {
+    "name": "Carbonstop",
+    "url": "https://www.carbonstop.com"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "ccdb",
+    "carbonstop",
+    "emission factors",
+    "carbon footprint",
+    "LCA",
+    "碳阻迹",
+    "碳排放因子",
+    "碳足迹",
+    "碳盘查"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "碳阻迹 CCDB",
+    "shortDescription": "查询和核对碳排放因子",
+    "longDescription": "通过 CCDB 查询电力、燃料、原材料和运输排放因子，按地区、年份、单位及系统边界比较来源。",
+    "developerName": "Carbonstop",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "查找中国电网的电力排放因子，注明来源、年份、单位和适用范围。"
+    ],
+    "logo": "./assets/carbonstop-ccdb.png",
+    "composerIcon": "./assets/carbonstop-ccdb.png"
+  }
+}

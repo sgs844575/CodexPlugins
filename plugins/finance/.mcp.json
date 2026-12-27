@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "sources": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/sources.mjs"
+      ],
+      "env": {
+        "FINANCE_DATA": "${PLUGIN_DATA}"
+      },
+      "tool_timeout_sec": 15
+    }
+  }
+}

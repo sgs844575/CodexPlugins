@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "typst-workbench",
+  "version": "0.2.0",
+  "description": "在本地工作区查看、编写和编译 Typst 文档，按编译诊断定位错误。",
+  "author": {
+    "name": "ZCode"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Typst 工作台",
+        "shortDescription": "管理 Typst 文档和编译输出",
+        "longDescription": "在本地工作区查看、编写和编译 Typst 文档，按编译诊断定位错误。",
+        "developerName": "ZCode",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查这个 Typst 项目的入口和引用，列出编译需要的文件。"
+        ],
+        "logo": "./assets/typst-workbench.png",
+        "composerIcon": "./assets/typst-workbench.png"
+      }
+    }
+  }
+}

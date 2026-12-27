@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "finance",
+  "version": "0.4.4",
+  "description": "基于用户提供的财务数据与报告进行研究、分析和建模，显式保存和读取本地来源快照。未接入 ZCode 付费行情服务。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "finance",
+    "research",
+    "modeling",
+    "sources"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "金融分析（自备数据）",
+        "shortDescription": "用自备数据做建模和来源核对",
+        "longDescription": "基于用户提供的财务数据与报告进行研究、分析和建模，显式保存和读取本地来源快照。未接入 ZCode 付费行情服务。",
+        "developerName": "Z.ai",
+        "category": "Finance",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "用这份财务报表分析收入和现金流，注明数据出处和缺失项。"
+        ],
+        "logo": "./assets/finance.png",
+        "composerIcon": "./assets/finance.png"
+      }
+    }
+  }
+}

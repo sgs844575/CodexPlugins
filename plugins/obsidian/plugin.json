@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obsidian",
+  "version": "0.1.2",
+  "description": "编写 Obsidian Markdown、Bases 和 JSON Canvas，制作 Mermaid、Excalidraw 图表，按需通过 CLI 操作知识库。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "markdown",
+    "bases",
+    "canvas",
+    "notes",
+    "defuddle",
+    "knap",
+    "mermaid",
+    "excalidraw",
+    "visualization"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Obsidian",
+        "shortDescription": "编辑笔记、Bases 数据库和 Canvas 白板",
+        "longDescription": "编写 Obsidian Markdown、Bases 和 JSON Canvas，制作 Mermaid、Excalidraw 图表，按需通过 CLI 操作知识库。",
+        "developerName": "Z.ai",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "把这份会议笔记整理成带有双向链接和任务列表的 Obsidian 笔记。"
+        ],
+        "logo": "./assets/obsidian.png",
+        "composerIcon": "./assets/obsidian.png"
+      }
+    }
+  }
+}

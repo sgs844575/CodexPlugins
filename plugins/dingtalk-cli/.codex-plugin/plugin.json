@@ -1,0 +1,38 @@
+{
+  "name": "dingtalk-cli",
+  "version": "0.1.1",
+  "description": "用 dws 检查钉钉工作区、授权状态和组织身份，按需查询和操作工作区资源。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
+  "repository": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
+  "keywords": [
+    "dingtalk",
+    "dws",
+    "workspace",
+    "chat",
+    "docs",
+    "calendar",
+    "tasks"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "钉钉 Workspace CLI",
+    "shortDescription": "管理钉钉工作区和登录授权",
+    "longDescription": "用 dws 检查钉钉工作区、授权状态和组织身份，按需查询和操作工作区资源。",
+    "developerName": "Z.ai",
+    "category": "Communication",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查 dws 的登录状态，核对当前组织，不修改数据。"
+    ],
+    "logo": "./assets/dingtalk-cli.png",
+    "composerIcon": "./assets/dingtalk-cli.png"
+  }
+}

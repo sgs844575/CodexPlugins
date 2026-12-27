@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "legal-us-federal": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "us-federal"
+      ],
+      "tool_timeout_sec": 120
+    },
+    "legal-eu-official": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "eu-official"
+      ],
+      "tool_timeout_sec": 120
+    },
+    "legal-jp-egov": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "jp-egov"
+      ],
+      "tool_timeout_sec": 120
+    },
+    "legal-hk-official": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/mcp/stdio.cjs",
+        "hk-official"
+      ],
+      "env": {
+        "LEGAL_MCP_CACHE_DIR": "${PLUGIN_DATA}/hk-official-cache"
+      },
+      "tool_timeout_sec": 120
+    }
+  }
+}

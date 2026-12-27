@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "jupyter-notebook": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/start.mjs"
+      ]
+    }
+  }
+}

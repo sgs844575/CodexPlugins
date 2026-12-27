@@ -1,0 +1,35 @@
+{
+  "name": "kicad",
+  "version": "0.6.1",
+  "description": "通过本机 MCP 读取 KiCad 项目，检查原理图和 PCB 信息，按需调用本机工具。",
+  "author": {
+    "name": "冯小平",
+    "url": "https://github.com/fxp"
+  },
+  "license": "MIT",
+  "keywords": [
+    "kicad",
+    "pcb",
+    "electronics",
+    "hardware",
+    "ui"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "KiCad",
+    "shortDescription": "检查本地 KiCad 工程和电路板",
+    "longDescription": "通过本机 MCP 读取 KiCad 项目，检查原理图和 PCB 信息，按需调用本机工具。",
+    "developerName": "冯小平",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "列出这个 KiCad 项目的原理图和电路板文件，先不修改。"
+    ],
+    "logo": "./assets/kicad.png",
+    "composerIcon": "./assets/kicad.png"
+  }
+}

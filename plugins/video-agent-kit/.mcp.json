@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "video-edit": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-X",
+        "utf8",
+        "${PLUGIN_ROOT}/mcp/video_edit_server.py"
+      ],
+      "env_vars": [],
+      "startup_timeout_sec": 60,
+      "tool_timeout_sec": 900
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "rfauto",
+  "version": "0.1.0",
+  "description": "在本机连接 RFAuto，准备射频与微波器件设计、仿真工作流，并核对结果和质量指标。",
+  "author": {
+    "name": "geer1895",
+    "url": "https://github.com/geer1895"
+  },
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/geer1895/rfauto",
+  "repository": "https://github.com/geer1895/rfauto",
+  "keywords": [
+    "rf",
+    "microwave",
+    "eda",
+    "hfss",
+    "openems",
+    "simulation",
+    "mcp",
+    "s-parameters",
+    "touchstone",
+    "RFAuto"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "RFAuto",
+    "shortDescription": "进行射频器件设计、仿真和结果复核",
+    "longDescription": "在本机连接 RFAuto，准备射频与微波器件设计、仿真工作流，并核对结果和质量指标。",
+    "developerName": "geer1895",
+    "category": "Scientific Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查本机 RFAuto 依赖，列出可用的仿真后端，不启动作业。"
+    ],
+    "logo": "./assets/rfauto.png",
+    "composerIcon": "./assets/rfauto.png"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "tripo-3d",
+  "version": "0.1.4",
+  "description": "通过国内站 Tripo MCP 规划三维生成、贴图、骨骼和动画任务，检查积分并跟踪异步结果。",
+  "author": {
+    "name": "VAST",
+    "url": "https://www.tripo3d.ai"
+  },
+  "license": "MIT",
+  "homepage": "https://www.tripo3d.ai",
+  "keywords": [
+    "3d",
+    "asset-generation",
+    "game-development",
+    "glb",
+    "fbx",
+    "text-to-3d",
+    "image-to-3d",
+    "3d-printing",
+    "rigging",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Tripo 3D · 国内站",
+    "shortDescription": "制作、绑定和导出三维资产",
+    "longDescription": "通过国内站 Tripo MCP 规划三维生成、贴图、骨骼和动画任务，检查积分并跟踪异步结果。",
+    "developerName": "VAST",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "把这张参考图转成游戏道具的制作计划，先核对积分消耗。"
+    ],
+    "logo": "./assets/tripo-3d.png",
+    "composerIcon": "./assets/tripo-3d.png"
+  }
+}

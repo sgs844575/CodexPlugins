@@ -1,0 +1,5 @@
+# Optional for frame, subtitle and editorial workflows. Basic MCP discovery uses only the stdlib.
+numpy>=1.26
+pillow>=10.0
+fonttools>=4.50
+jieba>=0.42.1

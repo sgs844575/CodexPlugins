@@ -1,0 +1,13 @@
+diff --git a/ui-plugins/excalidraw/scripts/build.mjs b/ui-plugins/excalidraw/scripts/build.mjs
+index ca7f091..21ed29b 100644
+--- a/ui-plugins/excalidraw/scripts/build.mjs
++++ b/ui-plugins/excalidraw/scripts/build.mjs
+@@ -87,7 +87,7 @@ await writeFile(
+   ),
+ );
+ for (const f of ui.outputFiles.filter((f) => f.path.endsWith(".LEGAL.txt")))
+-  await writeFile(join(dist, "ui", f.path.split("/").pop()), f.contents);
++  await writeFile(join(dist, "ui", f.path.replaceAll("\\", "/").split("/").pop()), f.contents);
+ const server = await build({
+   metafile: true,
+   entryPoints: [join(root, "src/adapters/main.ts")],

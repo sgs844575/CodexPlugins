@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tencent-meeting-cli",
+  "version": "0.1.3",
+  "description": "用腾讯会议 tmeet 配置登录，按账号查询与管理会议、云录制和参会记录。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/TencentCloud/tencentmeeting-cli",
+  "repository": "https://github.com/TencentCloud/tencentmeeting-cli",
+  "keywords": [
+    "tencent-meeting",
+    "tencentmeeting",
+    "meeting",
+    "cli",
+    "oauth2"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "腾讯会议 CLI",
+        "shortDescription": "查询会议、录制和参会报告",
+        "longDescription": "用腾讯会议 tmeet 配置登录，按账号查询与管理会议、云录制和参会记录。",
+        "developerName": "Z.ai",
+        "category": "Communication",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "用腾讯会议 CLI 列出本周的会议，先确认登录账号。"
+        ],
+        "logo": "./assets/tencent-meeting-cli.png",
+        "composerIcon": "./assets/tencent-meeting-cli.png"
+      }
+    }
+  }
+}

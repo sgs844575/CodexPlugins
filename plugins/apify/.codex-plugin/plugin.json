@@ -1,0 +1,37 @@
+{
+  "name": "apify",
+  "version": "1.0.2",
+  "description": "使用 Apify MCP、CLI 或 SDK 选择已有 Actor，开发和测试自定义 Actor，读取数据集并整合到项目。",
+  "author": {
+    "name": "Apify",
+    "url": "https://apify.com"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://apify.com",
+  "repository": "https://github.com/apify/apify-zcode-plugin",
+  "keywords": [
+    "apify",
+    "web-scraping",
+    "actors",
+    "mcp",
+    "automation"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Apify",
+    "shortDescription": "查找、运行和开发 Apify Actor",
+    "longDescription": "使用 Apify MCP、CLI 或 SDK 选择已有 Actor，开发和测试自定义 Actor，读取数据集并整合到项目。",
+    "developerName": "Apify",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "搜索可以提取公开页面标题的 Actor，比较输入格式和费用，先不运行。"
+    ],
+    "logo": "./assets/apify.png",
+    "composerIcon": "./assets/apify.png"
+  }
+}

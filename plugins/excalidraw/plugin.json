@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "excalidraw",
+  "version": "0.3.4",
+  "description": "通过本机 MCP 创建和检查 Excalidraw 场景文件，组织形状、文本和连接关系。",
+  "author": {
+    "name": "zcoder"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Excalidraw",
+        "shortDescription": "创建和修改本地手绘风格示意图",
+        "longDescription": "通过本机 MCP 创建和检查 Excalidraw 场景文件，组织形状、文本和连接关系。",
+        "developerName": "zcoder",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "把这段业务流程画成可编辑的 Excalidraw 流程图。"
+        ],
+        "logo": "./assets/excalidraw.png",
+        "composerIcon": "./assets/excalidraw.png"
+      }
+    }
+  }
+}

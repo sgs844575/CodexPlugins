@@ -1,0 +1,102 @@
+diff --git a/ui-plugins/openpencil/scripts/build.mjs b/ui-plugins/openpencil/scripts/build.mjs
+index 4770a5d..f759caa 100644
+--- a/ui-plugins/openpencil/scripts/build.mjs
++++ b/ui-plugins/openpencil/scripts/build.mjs
+@@ -1,12 +1,13 @@
+ import { build } from "esbuild";
+ import { buildWebEditor } from "./build-web.mjs";
+ import { writeNotices } from "#build/licenses.mjs";
+-import { readFile, writeFile, mkdir, copyFile, readdir } from "node:fs/promises";
++import { readFile, writeFile, mkdir, copyFile, readdir, realpath } from "node:fs/promises";
+ import { dirname, join, resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { createRequire } from "node:module";
+ const require = createRequire(import.meta.url);
+-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++const root = await realpath(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
++process.chdir(root);
+ const dist = join(root, "dist");
+ await mkdir(join(dist, "ui"), { recursive: true });
+ 
+@@ -104,14 +105,32 @@ const server = await build({
+   platform: "node",
+   format: "esm",
+   target: "node24",
+-  // 原来 external 全部依赖，离开仓库就无法启动。仅保留按原包路径读取数据/WASM 的依赖，
+-  // Plugin staging 复制它们的运行时闭包；其余依赖内联，不依赖用户安装 npm 包。
+-  external: ["css-tree", "canvaskit-wasm"],
++  // Inline CSS data and locate both Skia runtime files beside the server.
++  plugins: [{
++    name: "portable-openpencil-deps",
++    setup(b) {
++      b.onLoad({filter:/css-tree[\\/]lib[\\/](data(-patch)?|version)\.js$/}, async ({path})=>({
++        contents: (await readFile(path, "utf8")).replace("const require = createRequire(import.meta.url);", ""),
++        loader: "js",
++      }));
++      b.onLoad({filter:/core[\\/]dist[\\/](canvaskit|io[\\/]formats[\\/]raster[\\/]headless)\.js$/},async ({path})=>({
++        contents: (await readFile(path,"utf8"))
++          .replace('import.meta.resolve("canvaskit-wasm")','new URL("./ui/canvaskit.js", import.meta.url).href')
++          .replace('import.meta.resolve("canvaskit-wasm/full")','new URL("./skia-full/canvaskit.js", import.meta.url).href')
++          .replace('decodeURIComponent(new URL(file, ckPath).pathname)','__fileURLToPath(new URL(file, ckPath))')
++          .replace('new URL(".", ckPath).pathname','__fileURLToPath(new URL(".", ckPath))'),
++        loader: "js",
++      }));
++    }
++  }],
+   banner: {
+-    js: 'import { createRequire as __createRequire } from "node:module"; const require=__createRequire(import.meta.url);',
++    js: 'import { fileURLToPath as __fileURLToPath } from "node:url"; import { createRequire as __createRequire } from "node:module"; const require=__createRequire(import.meta.url);',
+   },
+ });
+ process.stdout.write(
+   `OpenPencil panel: ${(bytes.length / 1024 / 1024).toFixed(2)} MiB JS in ${scripts.length} resources; CSS ${Math.round(Buffer.byteLength(css) / 1024)} KiB\n`,
+ );
+ await writeNotices([ui.metafile, server.metafile], join(dist, "THIRD_PARTY_NOTICES.txt"));
++
++await mkdir(join(dist, "skia-full"), {recursive:true});
++await copyFile(join(dirname(require.resolve("canvaskit-wasm/full")), "canvaskit.wasm"), join(dist,"skia-full","canvaskit.wasm"));
+diff --git a/ui-plugins/openpencil/scripts/upstream.mjs b/ui-plugins/openpencil/scripts/upstream.mjs
+index b9fe245..8d12a8e 100644
+--- a/ui-plugins/openpencil/scripts/upstream.mjs
++++ b/ui-plugins/openpencil/scripts/upstream.mjs
+@@ -1,5 +1,5 @@
+ import { createHash } from "node:crypto";
+-import { mkdir, readFile, rename, rm, writeFile, access } from "node:fs/promises";
++import { mkdir, readFile, rename, rm, writeFile, access, copyFile } from "node:fs/promises";
+ import { dirname, resolve, join } from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { homedir } from "node:os";
+@@ -69,7 +69,23 @@ export async function prepareUpstream() {
+       () => false,
+     ))
+   ) {
+-    await run("tar", ["-xzf", archive, "-C", cache], cache);
++    // Copy the pinned upstream's five linked icons without requesting
++    // elevated privileges for symlink creation on Windows.
++    const icons = {
++      "public/apple-touch-icon.png": "icon.png",
++      "public/favicon-128.png": "128x128.png",
++      "public/favicon-32.png": "32x32.png",
++      "public/favicon.ico": "icon.ico",
++      "packages/docs/public/favicon.png": "32x32.png",
++    };
++    const windows = process.platform === "win32";
++    const excludes = windows ? Object.keys(icons).map((path) => "--exclude=*/" + path) : [];
++    await run("tar", ["-xzf", archive, ...excludes, "-C", cache], cache);
++    if (windows) {
++      for (const [icon, source] of Object.entries(icons)) {
++        await copyFile(join(upstreamRoot, "desktop/icons", source), join(upstreamRoot, icon));
++      }
++    }
+   }
+   const marker = join(upstreamRoot, ".zcode-dependencies-ready");
+   if (
+@@ -78,7 +94,7 @@ export async function prepareUpstream() {
+       () => false,
+     ))
+   ) {
+-    await run(process.env.BUN_BIN ?? "bun", ["install", "--frozen-lockfile"], upstreamRoot);
++    await run(process.env.BUN_BIN ?? "bun", ["install", "--ignore-scripts", "--frozen-lockfile"], upstreamRoot);
+     await writeFile(marker, upstreamRevision);
+   }
+   return upstreamRoot;

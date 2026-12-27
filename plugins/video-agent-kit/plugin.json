@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "video-agent-kit",
+  "version": "0.5.2",
+  "description": "用 FFmpeg 和 Python 在本机检查视频素材、处理字幕及剪辑时间线。未接入 ZCode 云端语音与生成服务。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "video-agent",
+    "video-understanding",
+    "subtitles",
+    "tts",
+    "movie-recap",
+    "video-creation",
+    "video2code",
+    "timeline",
+    "ffmpeg"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Video Agent Kit（本地剪辑）",
+        "shortDescription": "检查素材、处理字幕和本地剪辑",
+        "longDescription": "用 FFmpeg 和 Python 在本机检查视频素材、处理字幕及剪辑时间线。未接入 ZCode 云端语音与生成服务。",
+        "developerName": "Z.ai",
+        "category": "Creativity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查这个视频的时长、编码和字幕轨道，先生成剪辑计划。"
+        ],
+        "logo": "./assets/video-agent-kit.png",
+        "composerIcon": "./assets/video-agent-kit.png"
+      }
+    }
+  }
+}

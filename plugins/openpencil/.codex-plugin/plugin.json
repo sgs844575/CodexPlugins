@@ -1,0 +1,27 @@
+{
+  "name": "openpencil",
+  "version": "0.3.2",
+  "description": "使用 OpenPencil 的独立 MCP 工具检查和编辑设计文档，按操作范围访问指定工作区。",
+  "author": {
+    "name": "zcoder"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "OpenPencil",
+    "shortDescription": "在本地工作区处理可编辑的设计文件",
+    "longDescription": "使用 OpenPencil 的独立 MCP 工具检查和编辑设计文档，按操作范围访问指定工作区。",
+    "developerName": "zcoder",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查这个设计文件，列出画板与主要图层。"
+    ],
+    "logo": "./assets/openpencil.png",
+    "composerIcon": "./assets/openpencil.png"
+  }
+}

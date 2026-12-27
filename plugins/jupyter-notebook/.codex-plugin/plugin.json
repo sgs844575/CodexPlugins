@@ -1,0 +1,27 @@
+{
+  "name": "jupyter-notebook",
+  "version": "0.2.1",
+  "description": "通过本机 MCP 在指定工作区检查和编辑 ipynb 文件，按需使用 Python 内核运行单元。",
+  "author": {
+    "name": "ZCode"
+  },
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Jupyter Notebook",
+    "shortDescription": "读取和编辑本地 Jupyter 笔记本",
+    "longDescription": "通过本机 MCP 在指定工作区检查和编辑 ipynb 文件，按需使用 Python 内核运行单元。",
+    "developerName": "ZCode",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "列出当前笔记本的单元及执行状态，先不执行代码。"
+    ],
+    "logo": "./assets/jupyter-notebook.png",
+    "composerIcon": "./assets/jupyter-notebook.png"
+  }
+}

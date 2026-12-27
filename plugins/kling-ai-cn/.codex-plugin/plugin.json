@@ -1,0 +1,42 @@
+{
+  "name": "kling-ai-cn",
+  "version": "1.0.0",
+  "description": "通过 klingai.com 官方 MCP 准备图像、音频、视频生成及编辑方案，按国内站账号核对任务状态和额度。",
+  "author": {
+    "name": "Kling AI",
+    "url": "https://klingai.com"
+  },
+  "license": "MIT",
+  "homepage": "https://app.klingai.com/cn/dev/mcp-guide",
+  "keywords": [
+    "kling",
+    "klingai",
+    "可灵",
+    "可灵4.5",
+    "kling-4.5-preview",
+    "video",
+    "image",
+    "audio",
+    "motion-control",
+    "omni-ref",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "可灵 AI · 国内站",
+    "shortDescription": "使用国内站制作图片、视频和音频",
+    "longDescription": "通过 klingai.com 官方 MCP 准备图像、音频、视频生成及编辑方案，按国内站账号核对任务状态和额度。",
+    "developerName": "Kling AI",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "用可灵国内站的工作流整理一份视频创作方案，先不消耗额度。"
+    ],
+    "logo": "./assets/kling-ai-cn.png",
+    "composerIcon": "./assets/kling-ai-cn.png"
+  }
+}

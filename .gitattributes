@@ -6,10 +6,31 @@
 *.mjs text eol=lf
 *.py text eol=lf
 *.sh text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.cjs text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+*.canvas text eol=lf
+plugins/*/codex-build.patch text eol=lf whitespace=-blank-at-eol
+# Preserve spacing in the included OFL notice.
+plugins/openpencil/licenses/font-NotoNaskhArabic-OFL.txt whitespace=-blank-at-eol
+# Preserve packaged MCP resources, compiled bundles and their integrity checks.
+plugins/*/dist/** binary
+*.bundle.js binary
 LICENSE text eol=lf
 # Keep the bundled ZCode license byte-for-byte identical to the supplied file.
 plugins/*/licenses/zcode-plugins/LICENSE -text !eol whitespace=cr-at-eol
 *.png binary
+*.gif binary
+*.jpg binary
+*.mp4 binary
+*.woff2 binary
+*.wasm binary
 plugins/dnspy-mcp/bin/* -text
 *.dll binary
 *.exe binary

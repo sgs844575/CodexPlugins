@@ -1,0 +1,32 @@
+{
+  "name": "libtv-cli",
+  "version": "0.2.0",
+  "description": "通过 LibTV CLI 检查账号、工作区、画布及节点，准备生成计划并跟踪经授权的任务。",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "homepage": "https://www.liblib.art/tv/zh",
+  "keywords": [
+    "libtv-cli",
+    "cli",
+    "skills"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "LibTV CLI",
+    "shortDescription": "组织视频画布、节点和素材",
+    "longDescription": "通过 LibTV CLI 检查账号、工作区、画布及节点，准备生成计划并跟踪经授权的任务。",
+    "developerName": "Z.ai",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "检查 LibTV 登录状态，列出当前工作区的画布，不启动生成。"
+    ],
+    "logo": "./assets/libtv-cli.png",
+    "composerIcon": "./assets/libtv-cli.png"
+  }
+}
