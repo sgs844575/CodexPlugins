@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github",
+  "version": "0.1.4",
+  "description": "GitHub CLI workflows for commits, pull requests, issues, releases, Actions, repositories, Codespaces, and other GitHub resources.",
+  "author": {
+    "name": "Z.ai",
+    "url": "https://z.ai"
+  },
+  "keywords": [
+    "git",
+    "github",
+    "github-cli",
+    "gh",
+    "pull-request",
+    "issues",
+    "actions",
+    "codespaces"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GitHub CLI (Z.ai)",
+        "shortDescription": "用 gh 管理代码审查、议题、发布与自动化任务",
+        "longDescription": "通过本机 GitHub CLI 检查登录账号，管理仓库、拉取请求、议题、发布、Actions、Secrets、Gist 和 Codespaces。也可用 Git 将暂存的改动提交到本地。",
+        "developerName": "Z.ai",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "检查本机 GitHub CLI 是否可用，核对当前主机和登录账号。",
+          "列出当前仓库中等待我审查的拉取请求。",
+          "查看最近一次失败的 GitHub Actions 运行，汇总出错步骤和修复建议。"
+        ],
+        "logo": "./assets/github.png",
+        "composerIcon": "./assets/github.png"
+      }
+    }
+  }
+}

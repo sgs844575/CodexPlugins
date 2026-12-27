@@ -1,12 +1,13 @@
 # CodexPlugins
 
-在 Codex 中使用 Blender 建模、操作 Unity 编辑器，或用 dnSpy 分析 .NET 程序集。三个插件可独立安装。
+在 Codex 中使用 Blender 建模、操作 Unity 编辑器、用 dnSpy 分析 .NET 程序集，或通过 GitHub CLI 管理开发工作。四个插件可独立安装。
 
 | 插件 | 版本 | 主要功能 | 运行环境 |
 | --- | --- | --- | --- |
 | [Blender](plugins/blender/README_CN.md) | 0.4.1 | 交互建模、预览、渲染和格式转换 | Blender 自带的命令行和 bpy |
 | [Unity CLI (Z.ai)](plugins/unity/README_CN.md) | 0.1.6 | 环境检查、场景编辑与调试 | Unity CLI 和匹配项目的 Unity Editor |
 | [dnSpy MCP](plugins/dnspy-mcp/README.md) | 0.1.0 | 反编译、分析和编辑 .NET 程序集 | Windows 和 .NET Framework 4.8，已内置 MCP 服务 |
+| [GitHub CLI (Z.ai)](plugins/github/README_CN.md) | 0.1.4 | Git 提交、PR、Issue、Actions、Release 等 10 个技能 | 本地 Git、GitHub CLI，批量同步 Secrets 还需要 Python 3 |
 
 ## 从 GitHub 安装
 
@@ -24,6 +25,7 @@ codex plugin marketplace add sgs844575/CodexPlugins
 codex plugin add blender@codex-plugins-projects
 codex plugin add unity@codex-plugins-projects
 codex plugin add dnspy-mcp@codex-plugins-projects
+codex plugin add github@codex-plugins-projects
 ```
 
 仓库在 Codex 中的标识是 `codex-plugins-projects`。如果已经添加了同名本地仓库，可继续使用本地源，无需重复添加。若有多个 Unity 插件，请认准 `unity@codex-plugins-projects`。
@@ -72,7 +74,14 @@ codex plugin marketplace upgrade codex-plugins-projects
 
 dnSpy MCP 沿用 [GPL-3.0-only 许可](plugins/dnspy-mcp/LICENSE)。随包 EXE 未带 Authenticode 签名，插件说明中提供了来源提交和 SHA-256 校验值。
 
+## GitHub CLI (Z.ai) 0.1.4
+
+安装后新建对话，选择 **GitHub CLI (Z.ai)**，试着说「检查本机 gh 版本、GitHub 主机和当前登录账号」。
+
+本地提交只用 Git。远程操作依赖本机 GitHub CLI（`gh`）的登录状态。插件不会自动安装软件或登录。详见[十个技能与配置](plugins/github/README_CN.md)和[上游授权说明](plugins/github/UPSTREAM.md)。
+
 ## 维护仓库
 
 - 新增插件时，在 `plugins/<插件名>/` 放置插件，再向 [`marketplace.json`](.agents/plugins/marketplace.json) 的 `plugins` 数组添加一项。插件路径相对于仓库根目录，例如 `./plugins/blender`。
+- 从 ZCode 官方仓库迁移插件时，将该仓库根目录的 `LICENSE`（Apache License 2.0）原样复制到插件内的 `licenses/zcode-plugins/LICENSE`，并保留插件原有的许可和第三方声明。[Blender](plugins/blender/licenses/zcode-plugins/LICENSE)、[Unity](plugins/unity/licenses/zcode-plugins/LICENSE) 和 [GitHub CLI](plugins/github/licenses/zcode-plugins/LICENSE) 均随包附带这份文件。独立开发的 dnSpy MCP 沿用自己的许可。
 - 更新插件时，保持 `plugin.json` 和 `.codex-plugin/plugin.json` 中的名称、版本和展示信息一致。修改源码后重新安装插件，让 Codex 加载更新后的副本。
