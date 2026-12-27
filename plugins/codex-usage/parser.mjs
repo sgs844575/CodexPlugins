@@ -1,0 +1,179 @@
+import { createHash } from "node:crypto";
+import { readSync } from "node:fs";
+
+export const fingerprint = value => createHash("sha256").update(value).digest("hex").slice(0, 32);
+export function localDate(ms) {
+  const d = new Date(ms);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+}
+const count = n => Number.isSafeInteger(n) && n >= 0 ? n : 0;
+const modelName = name => typeof name === "string" && name.trim()
+  ? name.trim().replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 160) : "未知模型";
+
+// Explicitly whitelist the only fields allowed into the incremental index.
+function tokens(raw) {
+  if (!raw) return null;
+  const input = count(raw.input_tokens);
+  const output = count(raw.output_tokens);
+  const total = count(raw.total_tokens) || input + output;
+  if (!total) return null;
+  const cached = Math.min(input, count(raw.cached_input_tokens));
+  const unknownCache = raw.cached_input_tokens == null ? input : 0;
+  return {
+    total, input, output, cached, unknownCache, uncached: input - cached - unknownCache,
+    reasoning: count(raw.reasoning_output_tokens),
+    cacheWrite: count(raw.cache_write_input_tokens), requests: 1,
+  };
+}
+
+function legacyDelta(info, state) {
+  const total = tokens(info?.total_token_usage);
+  const last = tokens(info?.last_token_usage);
+  if (!total) return last;
+  const previous = state.previous;
+  state.previous = total;
+  if (!previous) return total;
+  if (total.total === previous.total) return null; // repeated rate-limit snapshot
+  if (total.total < previous.total) return last ?? total;
+  const delta = { ...total };
+  for (const key of Object.keys(delta)) {
+    if (key === "requests") continue;
+    delta[key] -= previous[key];
+    if (delta[key] < 0) return last ?? total;
+  }
+  return delta;
+}
+
+function accept(entry, state, emit) {
+  const { type, payload: p } = entry ?? {};
+  if (!p) return;
+  const ms = Date.parse(entry.timestamp);
+  if (type === "session_meta") {
+    // A fork can include earlier turns and a second, inherited session header.
+    if (!state.thread) {
+      const id = p.id || p.session_id;
+      if (id) state.thread = fingerprint(String(id));
+      if (p.forked_from_id || p.parent_thread_id) state.forkTime = Date.parse(p.timestamp) || ms;
+      if (p.model) state.model = modelName(p.model);
+    }
+    return;
+  }
+  if (ms < state.forkTime) return;
+  if (type === "turn_context") {
+    if (p.model) state.model = modelName(p.model);
+    if (p.turn_id) state.turn = fingerprint(String(p.turn_id));
+    return;
+  }
+  let usage;
+  if (type === "token_usage_record") {
+    if (state.thread && p.thread_id && fingerprint(String(p.thread_id)) !== state.thread) return;
+    usage = tokens(p.usage);
+    if (usage) {
+      state.modern = true;
+      if (p.model) state.model = modelName(p.model);
+      if (p.turn_id) state.turn = fingerprint(String(p.turn_id));
+    }
+  } else if (type === "event_msg") {
+    if (p.type === "task_started") {
+      state.started = ms;
+      state.turn = fingerprint(String(p.turn_id ?? ms));
+    } else if (p.type === "task_complete" || p.type === "turn_aborted") {
+      const elapsed = Number.isFinite(state.started) && ms >= state.started ? ms - state.started : 0;
+      state.activeMs += count(p.duration_ms) || elapsed;
+      delete state.started;
+    } else if (!state.modern && p.type === "token_count") {
+      // Current logs emit both formats. Prefer individual usage once available.
+      usage = legacyDelta(p.info, state);
+    }
+  }
+  if (!usage) return;
+  if (!Number.isFinite(ms)) {
+    state.invalid++;
+    return;
+  }
+  state.firstUsage ??= ms;
+  state.lastUsage = ms;
+  const key = p.response_id ? "r:" + p.response_id :
+    JSON.stringify([state.thread, ms, state.turn, state.model, usage]);
+  emit(localDate(ms), new Date(ms).getHours(), fingerprint(key), state.turn, state.model ?? "未知模型", usage);
+}
+
+export function durationMs(state) {
+  const active = state.activeMs + (state.lastUsage > state.started ? state.lastUsage - state.started : 0);
+  return active || Math.max(0, (state.lastUsage - state.firstUsage) || 0);
+}
+
+// Recognize the outer type before decoding large messages or inline attachments.
+function ignored(buffer) {
+  const header = buffer.toString("utf8", 0, 200);
+  const type = /"type"\s*:\s*"([^"]+)"/.exec(header)?.[1];
+  return type && !["session_meta", "turn_context", "token_usage_record", "event_msg"].includes(type);
+}
+
+const block = Buffer.allocUnsafe(256 * 1024);
+const lineLimit = 8 * 1024 * 1024;
+
+export function parseLog(fd, end, state, emit, progress) {
+  let start = state.offset;
+  let parts = [], length = 0, skip = false;
+  for (let pos = start; pos < end;) {
+    const n = readSync(fd, block, 0, Math.min(block.length, end - pos), pos);
+    if (!n) throw new Error("日志在读取时被截断");
+    const chunk = block.subarray(0, n);
+    let from = 0;
+    while (from < n) {
+      const newline = chunk.indexOf(10, from);
+      const part = chunk.subarray(from, newline === -1 ? n : newline);
+      if (!length && ignored(part)) skip = true;
+      length += part.length;
+      if (length > lineLimit && !skip) {
+        state.invalid++;
+        skip = true;
+      }
+      if (newline < 0 && pos + n < end) {
+        if (!skip) parts.push(Buffer.from(part));
+        break;
+      }
+      const next = newline < 0 ? end : pos + newline + 1;
+      if (!skip && length) {
+        const bytes = parts.length ? Buffer.concat([...parts, part], length) : part;
+        const text = bytes.toString("utf8").trim();
+        if (text) {
+          let event;
+          try {
+            event = JSON.parse(text);
+          } catch {
+            // Retry an unfinished final record from its first byte on the next scan.
+            if (newline < 0) {
+              state.offset = start;
+              progress(n);
+              return;
+            }
+            state.invalid++;
+          }
+          if (event) accept(event, state, emit);
+        }
+      }
+      start = next;
+      parts = [];
+      length = 0;
+      skip = false;
+      from = newline + 1;
+      if (newline < 0) break;
+    }
+    progress(n);
+    pos += n;
+  }
+  state.offset = end;
+}
+
+// Check the file prefix and former tail before resuming an append. Truncated,
+// replaced and rewritten logs are reindexed instead of reusing stale counters.
+export function stamp(fd, size) {
+  const sample = Buffer.alloc(Math.min(size, 512));
+  const first = Math.min(256, size);
+  readSync(fd, sample, 0, first, 0);
+  const last = sample.length - first;
+  if (last) readSync(fd, sample, first, last, size - last);
+  return fingerprint(sample);
+}

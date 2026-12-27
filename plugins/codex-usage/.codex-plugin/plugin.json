@@ -1,0 +1,32 @@
+{
+  "name": "codex-usage",
+  "version": "0.3.1",
+  "description": "从本机 Codex 会话和归档中统计 Token、缓存命中、聊天时长与模型用量，提供交互面板和本地浏览器视图。",
+  "keywords": [
+    "codex",
+    "usage",
+    "tokens",
+    "cache",
+    "统计"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Codex 使用统计",
+    "shortDescription": "查看本机 Token 趋势、缓存命中率和模型用量",
+    "longDescription": "汇总全部项目和已归档会话。在 Codex 或本机浏览器中查看今日分时趋势、近 7 日或 30 日趋势、活动热力图、模型占比及输入输出和缓存明细。",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "打开我的 Codex 使用统计面板。",
+      "按模型统计最近 30 天的输入、缓存命中、未命中和输出。",
+      "在浏览器里打开本机的 Codex 用量面板。"
+    ],
+    "logo": "./assets/usage.svg",
+    "composerIcon": "./assets/usage.svg",
+    "brandColor": "#409BFF"
+  }
+}

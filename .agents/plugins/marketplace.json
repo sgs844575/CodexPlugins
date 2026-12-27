@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "codex-usage",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-usage"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    },
+    {
       "name": "blender",
       "source": {
         "source": "local",

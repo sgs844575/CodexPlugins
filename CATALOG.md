@@ -1,6 +1,6 @@
 # CodexPlugins 插件目录
 
-当前工作树提供 **39 个可独立安装的插件**，合计 150 个技能和 29 项 MCP 服务配置。点击插件名称可查看配置、示例和运行限制。表中的安装名用在 `codex plugin add` 命令里。
+当前工作树提供 **40 个可独立安装的插件**，合计 151 个技能和 30 项 MCP 服务配置。点击插件名称可查看配置、示例和运行限制。表中的安装名用在 `codex plugin add` 命令里。
 
 首次使用本地源时，在仓库根目录运行 `codex plugin marketplace add .`。已添加本地源的用户可直接按需安装，例如安装 Godot 和 Obsidian。
 
@@ -15,6 +15,7 @@ codex plugin add obsidian@codex-plugins-projects
 
 | 插件与使用说明 | 安装名 | 版本 | 技能数 | 主要用途 | 运行条件 |
 | --- | --- | --- | ---: | --- | --- |
+| [Codex 使用统计](plugins/codex-usage/README.md) | `codex-usage` | 0.3.1 | 1 | 查看今日分时趋势、多日用量、缓存命中率和模型占比 | Node.js 22.13+，支持 Codex 面板与浏览器 |
 | [GitHub CLI (Z.ai)](plugins/github/README_CN.md) | `github` | 0.1.4 | 10 | 提交代码并管理 PR、Issue 和 Actions | Git、gh，批量导入 Secrets 还需 Python |
 | [GitLab CLI](plugins/gitlab/CODEX.md) | `gitlab` | 0.1.3 | 3 | 管理合并请求、议题和 CI 流水线 | 本机 Git、glab 和 GitLab 登录 |
 | [阿里云 CLI](plugins/alibaba-cloud-cli/CODEX.md) | `alibaba-cloud-cli` | 0.1.2 | 2 | 核对云账号、地域和资源变更 | 本机 aliyun CLI 及云账号 |
@@ -87,6 +88,7 @@ codex plugin add obsidian@codex-plugins-projects
 
 ## 使用前需要了解的差异
 
+- **使用统计**　Codex 使用统计读取本机 Codex 的会话和归档，在数据目录下维护增量索引，无需配置项目工作区。面板依赖客户端的 MCP Apps 支持，也可在本机浏览器查看。
 - **本机工作区**　Excalidraw、OpenPencil、Jupyter Notebook、KiCad、Typst 和 Zotero 的 MCP 服务默认使用 `~/CodexPluginWorkspaces/<插件名>`。要使用已有目录，请按对应说明配置 `~/.config/codex-plugins/<插件名>.json` 中的 `workspace` 绝对路径。只授予所需的项目目录。Windows 的 `~` 为当前用户主目录。
 - **交互视图**　上述六个插件保留了 MCP Apps 资源，能独立使用的工具各不相同。交互面板、实时选区、可视化导出等需要具体客户端支持。OpenPencil 在源市场未公开列出，当前适配支持无面板列出、转换和读取设计文件。其脚本求值功能默认关闭。
 - **数据来源**　金融分析用自备数据和明确请求的本地快照。法律研究保留美国联邦、欧盟、日本及香港公开法源。原有付费数据库和自动采集钩子没有接入。视频插件提供本机素材、字幕、时间线、剪辑与质检，无需 ZCode 账号。
@@ -107,7 +109,8 @@ codex plugin add obsidian@codex-plugins-projects
 
 ## 验证范围
 
-- 用独立的 Codex 配置从临时 Git 签出安装全部 39 个插件。检查市场、实际安装文件、清单、图标、全部 150 个技能及 29 项服务的发现结果。
+- Codex 使用统计另行检查了日志汇总、增量扫描、工具发现、面板资源和本机浏览器交互。
+- 原有 39 个插件使用独立的 Codex 配置从临时 Git 签出安装。检查市场、实际安装文件、清单、图标、150 个技能及 29 项服务的发现结果。
 - 20 个标准输入输出服务通过握手和工具发现。ANet 和 RFAuto 在缺少节点或求解环境时只提供诊断，Mimosa 的封装后端保持关闭。Jev 仅用测试配置检查工具发现。KiCad 分别验证了缺依赖提示和隔离 Python 环境下的工具。没有使用真实账号测试扣费操作。
 - 8 个公开 HTTPS 服务都返回了授权要求。不同账号下的业务调用和本机 Unreal Editor 联机操作尚未验证。六个交互插件已读取面板资源，Codex 桌面端可视交互尚未实测。
 - 实际用例包括四个公开法源各一次检索、金融快照存取、独立工作树中的性能实验、OpenPencil 设计文件转换以及合成视频的剪辑、字幕和 H.264 导出。Zotero 读取测试使用本地模拟接口。

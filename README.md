@@ -1,12 +1,12 @@
 # CodexPlugins
 
-本地市场提供 **39 个独立插件、150 个技能和 29 项 MCP 服务配置**，涵盖开发、办公、科研、设计、游戏、音视频和数据分析。可以只安装需要的插件。
+本地市场提供 **40 个独立插件、151 个技能和 30 项 MCP 服务配置**，涵盖开发、办公、科研、设计、游戏、音视频和数据分析。可以只安装需要的插件。
 
 **[查看完整插件目录](CATALOG.md)** · [适配范围和排除原因](CATALOG.md#迁移范围) · [验证范围](CATALOG.md#验证范围)
 
 | 使用场景 | 可选插件 |
 | --- | --- |
-| [开发和云服务](CATALOG.md#开发和云服务) | GitHub、GitLab、CloudBase、阿里云、Apify、AutoResearch、Mimosa、dnSpy MCP |
+| [开发和云服务](CATALOG.md#开发和云服务) | [Codex 使用统计](plugins/codex-usage/README.md)、GitHub、GitLab、CloudBase、阿里云、Apify、AutoResearch、Mimosa、dnSpy MCP |
 | [办公与知识管理](CATALOG.md#办公与知识管理) | 钉钉、飞书与 Lark、企业微信、腾讯会议、Obsidian |
 | [游戏和三维创作](CATALOG.md#游戏和三维创作) | Blender、Unity、Godot、Unreal Engine、Hyper3D Rodin、Tripo、RuiC |
 | [图像、视频与音频](CATALOG.md#图像视频与音频) | 可灵国际站与国内站、LibTV、本地 Video Agent Kit |
@@ -24,7 +24,9 @@ codex plugin add obsidian@codex-plugins-projects
 codex plugin add jupyter-notebook@codex-plugins-projects
 ```
 
-安装后新建对话，选择插件。完整安装名、外部账号和本地环境要求见[插件目录](CATALOG.md)。带交互视图的六个插件需要配置自己的工作区，详见[工作区与视图说明](CATALOG.md#使用前需要了解的差异)。
+安装后新建对话，选择插件。完整安装名、外部账号和本地环境要求见[插件目录](CATALOG.md)。使用本机工作区的六个插件详见[工作区与视图说明](CATALOG.md#使用前需要了解的差异)。
+
+用 `codex plugin add codex-usage@codex-plugins-projects` 安装 [Codex 使用统计](plugins/codex-usage/README.md)。新建对话后说「打开我的 Codex 使用统计面板」，即可查看全部本地项目与归档会话的输入输出、缓存命中率、每日趋势和模型占比。也可用 `node plugins/codex-usage/server.mjs --browser` 直接在浏览器打开。
 
 ## 从 GitHub 安装
 
