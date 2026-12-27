@@ -1,7 +1,6 @@
 const quotaFilter = $("#quota-window");
 const quotaModel = $("#quota-model");
 const quotaPercent = $("#quota-percent");
-const quotaDate = $("#quota-date");
 let quotaDays, selectedDate, activeWindow, activeQuotaRange;
 
 function quotaTime(ms) {
@@ -17,7 +16,7 @@ function windowLabel(w) {
   const unit = !w.minutes ? "" : w.minutes % 1440 === 0 ? w.minutes / 1440 + " 天" :
     w.minutes % 60 === 0 ? w.minutes / 60 + " 小时" : w.minutes + " 分钟";
   const slot = w.slot === "primary" ? "主额度" : "次额度";
-  const account = snapshot.quota.some(q => q.accountIndex > 1) ? "账号 " + w.accountIndex : "";
+  const account = w.accountIndex && snapshot.quota.some(q => q.accountIndex > 1) ? "账号 " + w.accountIndex : "";
   return [account, w.limit === "codex" ? "" : w.limit, unit, slot].filter(Boolean).join(" · ");
 }
 
@@ -120,7 +119,7 @@ function quotaChart(data) {
     body.prepend(tr);
   }
   const suffix = daily ? data.rows.length + " 个小时有记录" : data.daysWithReadings + " / " + quotaDays + " 天有记录";
-  set("#quota-coverage", [suffix, data.resets ? data.resets + " 次窗口切换" : "",
+  set("#quota-coverage", [selectedDate ? shortDate(selectedDate) : "", suffix, data.resets ? data.resets + " 次窗口切换" : "",
     daily ? "按小时统计" : "点击日期查看分时"].filter(Boolean).join(" · "));
   set("#quota-change", data.points == null ? "—" : pointCount(data.points) + " 个百分点");
   $("#quota-expand").disabled = !data.rows.length;
@@ -138,12 +137,8 @@ function renderQuota() {
     return;
   }
   quotaDays ??= days;
-  press("#quota-range", quotaDays);
-  quotaDate.hidden = quotaDays !== 1;
-  quotaDate.min = shiftDate(snapshot.today, -29);
-  quotaDate.max = snapshot.today;
-  if (selectedDate && selectedDate < quotaDate.min) selectedDate = null;
-  if (document.activeElement !== quotaDate) quotaDate.value = selectedDate || snapshot.today;
+  if (selectedDate && (selectedDate < shiftDate(snapshot.today, -29) || selectedDate >= snapshot.today)) selectedDate = null;
+  press("#quota-range", selectedDate ? null : quotaDays);
 
   const key = q => JSON.stringify([q.accountIndex, q.limit, q.slot, q.minutes]);
   choices(quotaFilter, windows.map(w => [key(w), windowLabel(w)]));
@@ -169,11 +164,6 @@ choices(quotaPercent, quotaPercents.map(n => [String(n), n + "%"]));
 quotaPercent.onchange = quotaModel.onchange = drawEstimate;
 $("#quota-metric").onchange = quotaFilter.onchange = renderQuota;
 onSwitch("#quota-range", value => { quotaDays = Number(value); selectedDate = null; renderQuota(); });
-quotaDate.onchange = () => {
-  selectedDate = quotaDate.validity.valid && quotaDate.value !== snapshot.today ? quotaDate.value : null;
-  quotaDate.value = selectedDate || snapshot.today;
-  renderQuota();
-};
 $("#quota-expand").onclick = () => {
   const open = $("#quota-ledger").hidden;
   $("#quota-ledger").hidden = !open;

@@ -26,7 +26,7 @@ codex plugin add jupyter-notebook@codex-plugins-projects
 
 安装后新建对话，选择插件。完整安装名、外部账号和本地环境要求见[插件目录](CATALOG.md)。使用本机工作区的六个插件详见[工作区与视图说明](CATALOG.md#使用前需要了解的差异)。
 
-用 `codex plugin add codex-usage@codex-plugins-projects` 安装 [Codex 使用统计](plugins/codex-usage/README.md)。新建对话后说「打开我的 Codex 使用统计面板」，即可查看本地项目与归档的 Token 趋势、缓存命中率和套餐额度变化，还可以按模型估算指定比例的可用 Token。也可用 `node plugins/codex-usage/server.mjs --browser` 直接在浏览器打开。
+用 `codex plugin add codex-usage@codex-plugins-projects` 安装 [Codex 使用统计](plugins/codex-usage/README.md)。新建对话后说「打开我的 Codex 使用统计面板」，即可查看本地项目与归档的 Token 趋势、缓存命中率和套餐额度变化，还可以通过已登录的 Codex CLI 按模型估算当前剩余额度能用多少 Token。也可用 `node plugins/codex-usage/server.mjs --browser` 直接在浏览器打开。
 
 ## 从 GitHub 安装
 

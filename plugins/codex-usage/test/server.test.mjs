@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 test("stdio discovery, view, refresh, read-only browser and path rejection", { timeout: 15000 }, async t => {
   const home = mkdtempSync(join(tmpdir(), "codex-usage-rpc-"));
   const server = spawn(process.execPath, [fileURLToPath(new URL("../server.mjs", import.meta.url))], {
-    env: { ...process.env, CODEX_HOME: home }, windowsHide: true,
+    env: { ...process.env, CODEX_HOME: home, CODEX_USAGE_OFFLINE: "1" }, windowsHide: true,
   });
   const lines = createInterface({ input: server.stdout, crlfDelay: Infinity })[Symbol.asyncIterator]();
   const exit = once(server, "exit");
@@ -41,6 +41,10 @@ test("stdio discovery, view, refresh, read-only browser and path rejection", { t
   assert.equal(contents[0].mimeType, "text/html;profile=mcp-app");
   assert.match(contents[0].text, /ui\/initialize/);
   assert.match(contents[0].text, /缓存命中率/);
+  assert.match(contents[0].text, /<section class="card quota"[\s\S]*?<section class="card remaining"[\s\S]*?<section class="card details"/);
+  assert.match(contents[0].text, /id="quota-range"[^>]*>\s*<button data-value="1"[^>]*>今日/);
+  assert.doesNotMatch(contents[0].text, /quota-date|quotaDate|<input[^>]+type="date"/);
+  assert.match(contents[0].text, /id="remaining-model"/);
   assert.match(contents[0].text, /data-value="1"[^>]*>今日/);
   assert.match(contents[0].text, /option value="10" selected>每 10 秒/);
   assert.doesNotMatch(contents[0].text, /经典视图|id="mode"|isMonitor\(/);
@@ -51,6 +55,12 @@ test("stdio discovery, view, refresh, read-only browser and path rejection", { t
   assert.ok((await call("open_usage_browser", { launch: "yes" })).isError);
   assert.equal((await call("get_usage_stats")).structuredContent.totals.total, 0);
   assert.deepEqual((await call("get_quota_stats")).structuredContent.windows, []);
+  assert.ok(tools.some(tool => tool.name === "get_remaining_tokens"));
+  assert.ok((await call("get_remaining_tokens", { days: 4 })).isError);
+  assert.ok((await call("get_remaining_tokens", { percent: 50 })).isError);
+  const offline = (await call("get_remaining_tokens", { days: 7 })).structuredContent;
+  assert.equal(offline.status, "offline");
+  assert.deepEqual(offline.windows, []);
   assert.ok((await call("get_quota_stats", { percent: 15 })).isError);
   assert.ok((await call("get_quota_stats", { date: "2025-02-31" })).isError);
   assert.ok((await call("get_quota_stats", { days: 30, date: "2026-12-20" })).isError);
@@ -124,4 +134,7 @@ test("stdio discovery, view, refresh, read-only browser and path rejection", { t
   assert.equal(week.rows[0].estimates, undefined);
   const page = await (await fetch(url + "usage.json")).json();
   assert.equal(page.quota[0].estimates[0].tokensPerPercent, 1000);
+  assert.equal(page.current.status, "offline");
+  assert.equal(page.current.windows.length, 0);
+  assert.equal((await call("get_remaining_tokens", { model: "demo" })).structuredContent.windows.length, 0);
 });

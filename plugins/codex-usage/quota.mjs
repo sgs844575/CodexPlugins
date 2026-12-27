@@ -197,7 +197,7 @@ export function quotaIndex(db) {
           if (!accounts.has(account)) accounts.set(account, accounts.size + 1);
           const expired = Boolean(reset && reset <= now.getTime());
           all.set(key, {
-            accountIndex: accounts.get(account), limit, plan, minutes, slot,
+            accountIndex: accounts.get(account), accountKey: account, limit, plan, minutes, slot,
             observedAt: at, resetsAt: reset ?? null, usedPercent: used, expired,
             remainingPercent: expired ? null : rounded(100 - used), days: [],
           });

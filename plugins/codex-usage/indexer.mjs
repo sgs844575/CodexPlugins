@@ -42,7 +42,7 @@ function openIndex() {
   let db;
   try {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
-    db = new DatabaseSync(join(dir, "v5-" + fingerprint(zone) + ".sqlite"));
+    db = new DatabaseSync(join(dir, "v6-" + fingerprint(zone) + ".sqlite"));
     db.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32768; BEGIN IMMEDIATE");
     return db;
   } catch {

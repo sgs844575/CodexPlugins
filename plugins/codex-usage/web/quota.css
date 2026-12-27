@@ -3,11 +3,11 @@
 }
 .quota > .heading, .quota-controls, .quota-foot { flex-wrap: wrap }
 .quota-controls { margin-left: auto; justify-content: flex-end }
-.quota select, #quota-date {
+.quota select, .remaining select {
   border: 1px solid #2b4262; background: #0b1729; color: #d9e9fb; height: 31px;
   padding: 0 8px; border-radius: 7px; font: inherit; font-size: 12px; max-width: 100%; min-width: 0;
 }
-.quota select:hover, #quota-date:hover { border-color: #4e80b2 }
+.quota select:hover, .remaining select:hover { border-color: #4e80b2 }
 #quota-window { max-width: min(220px, 100%) }
 #quota-empty { padding: 18px 0 4px }
 .quota-grid {
@@ -53,12 +53,58 @@
 #quota-expand:disabled { cursor: default }
 #quota-ledger { max-height: 285px; overflow: auto }
 #quota-ledger thead { position: sticky; top: 0; background: var(--card); z-index: 2 }
-@media(max-width: 970px) {
+.remaining > .heading, .remaining-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.remaining-controls { color: var(--muted); font-size: 12px; margin-left: auto; max-width: 100% }
+.remaining-controls label { display: flex; min-width: 0; align-items: center; gap: 8px; white-space: nowrap }
+.remaining select { max-width: min(220px, 100%) }
+.remaining-grid {
+  margin: 20px 0 17px;
+  display: grid;
+  grid-template-columns: minmax(285px, 1fr) minmax(240px, .95fr) minmax(285px, 1.3fr);
+  align-items: stretch;
+  font-size: 12px;
+  color: var(--muted);
+}
+.remaining-balance { display: flex; align-items: center; gap: clamp(14px, 1.7vw, 28px); padding-right: 24px }
+.remaining-ring {
+  display: grid; place-content: center; justify-items: center; width: 98px; flex: none; aspect-ratio: 1;
+  border-radius: 50%; position: relative; isolation: isolate;
+  background: conic-gradient(#4be1ca, #349df5 var(--left), #263b56 var(--left));
+}
+.remaining-ring::before { content: ""; background: #112137; border-radius: 50%; position: absolute; z-index: -1; inset: 8px }
+.remaining-ring strong { color: #68e5d3; font-size: 20px; line-height: 1.3 }
+.remaining-meta { flex: 1; display: grid; gap: 9px }
+.remaining-meta p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px }
+.remaining-meta b { font-weight: 500; color: #d1dff4 }
+.remaining-result, .remaining-counts {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(18px, 2.2vw, 38px);
+  display: grid; align-content: center; gap: 6px;
+}
+.remaining-result { padding-right: 16px }
+#remaining-tokens { color: #74cfff; font-size: clamp(24px, 2.1vw, 34px); line-height: 1.3 }
+#remaining-tokens.unavailable { color: #c4d1e5; font-size: 19px }
+.remaining-counts { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 16px }
+.remaining-counts strong { display: block; margin-top: 1px; font-size: 17px; color: #e0eeff; line-height: 1.35 }
+#remaining-note { border-top: 1px solid var(--line); padding-top: 12px }
+#remaining-error { margin-top: 14px }
+@media (max-width: 970px) {
+  .remaining-grid { grid-template-columns: minmax(260px,1fr) minmax(0,1fr); gap: 16px 0 }
+  .remaining-counts { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); border: none; border-top: 1px solid var(--line); padding: 13px 0 0 }
   .quota-grid { grid-template-columns: minmax(185px, .85fr) minmax(0, 1.6fr); gap: 16px 0 }
   .conversion { grid-column: 1/-1; border: 0; border-top: 1px solid var(--line); padding: 14px 0 0 }
   .quota-inputs { grid-template-columns: minmax(0, 1fr) minmax(100px, .35fr) }
 }
 @media(max-width: 620px) {
+  .remaining-controls, .remaining-controls label { width: 100% }
+  .remaining select { flex: 1; max-width: 100% }
+  #remaining-range { width: 100% }
+  #remaining-range button { flex: 1 }
+  .remaining-grid { grid-template-columns: minmax(0, 1fr); margin-top: 13px }
+  .remaining-balance { padding: 0 }
+  .remaining-result { border: none; border-top: 1px solid var(--line); padding: 13px 0 0 }
+  .remaining-counts { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .remaining h2 { flex-wrap: wrap }
   .quota-grid { grid-template-columns: minmax(0, 1fr); margin-top: 14px }
   .balance { padding: 0 }
   .quota-plot { padding: 14px 0 0; border: 0; border-top: 1px solid var(--line) }
@@ -66,7 +112,6 @@
   #quota-range { flex: 1 }
   #quota-range button { flex: 1 }
   .quota-foot { font-size: 11px }
-  #quota-date { padding: 0 3px }
   #quota-change { font-size: 13px }
   .quota-inputs { grid-template-columns: minmax(0, 1fr) 78px }
   .quota > .heading h2 { flex-wrap: wrap }

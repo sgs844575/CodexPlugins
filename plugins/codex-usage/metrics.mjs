@@ -106,14 +106,38 @@ export const quotaPercents = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 export function convertQuota(model, percent) {
   if (!quotaPercents.includes(percent)) throw new RangeError("不支持的额度比例");
-  const scale = value => value == null ? null : Math.round(value * percent);
+  return scaleQuota(model, percent);
+}
+
+function scaleQuota(model, percent) {
+  const scale = value => percent === 0 ? 0 : value == null || percent == null ? null : Math.round(value * percent);
+  const totalTokens = scale(model.tokensPerPercent);
   const inputTokens = scale(model.inputPerPercent);
-  const cachedTokens = inputTokens == null || model.hitRate == null ? null : Math.round(inputTokens * model.hitRate);
+  const cachedTokens = inputTokens === 0 ? 0 :
+    inputTokens == null || model.hitRate == null ? null : Math.round(inputTokens * model.hitRate);
+  // If the source reports total = input + output, keep that identity after rounding.
+  const split = model.tokensPerPercent != null && model.inputPerPercent != null && model.outputPerPercent != null &&
+    Math.abs(model.tokensPerPercent - model.inputPerPercent - model.outputPerPercent) < 1e-5;
   return {
-    ...model, percent, totalTokens: scale(model.tokensPerPercent), inputTokens, cachedTokens,
+    ...model, percent, totalTokens, inputTokens, cachedTokens,
     uncachedTokens: cachedTokens == null ? null : inputTokens - cachedTokens,
-    outputTokens: scale(model.outputPerPercent),
+    outputTokens: split && totalTokens != null ? totalTokens - inputTokens : scale(model.outputPerPercent),
   };
+}
+
+// Live percentages can include fractions and zero. Never round them to a
+// preset, borrow another account's usage, or project an expired balance.
+export function remainingForecast(snapshot, balance, days, modelName, now = Date.now()) {
+  const history = snapshot.quota[balance.historyIndex];
+  const range = history && quotaRange(history, snapshot.today, days);
+  const model = range?.estimates.find(m => m.name === modelName);
+  const percent = balance.remainingPercent;
+  const status = balance.resetsAt && balance.resetsAt <= now ? "expired" :
+    !Number.isFinite(percent) || percent < 0 || percent > 100 ? "unavailable" :
+    percent === 0 ? "exhausted" : snapshot.current.allowed === false ? "blocked" :
+    !history ? "unmatched" : !model || model.hitRate == null || !(model.tokensPerPercent > 0) ? "insufficient" : "ok";
+  const usable = status === "ok" || status === "exhausted";
+  return { status, ...scaleQuota(model ?? { name: modelName, samples: 0, hitRate: null }, usable ? percent : null) };
 }
 
 // A quota point is one percentage point of one allowance window.

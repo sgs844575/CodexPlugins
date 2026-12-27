@@ -24,7 +24,7 @@ export async function launchBrowser(url) {
 export async function dashboard() {
   const [html, css, monitor, quota, icon, ...scripts] = await Promise.all([
     "web/index.html", "web/style.css", "web/monitor.css", "web/quota.css", "assets/usage.svg", "metrics.mjs",
-    "web/app.js", "web/charts.js", "web/quota.js", "web/host.js",
+    "web/app.js", "web/charts.js", "web/quota.js", "web/remaining.js", "web/host.js",
   ].map(read));
   return html.replace("<!--style-->", () => "<style>" + css + monitor + quota + "</style>")
     .replace("<!--module-->", () => '<script type="module">' + scripts.join("\n") + "</script>")

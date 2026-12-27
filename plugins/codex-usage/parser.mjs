@@ -17,8 +17,10 @@ function tokens(raw) {
   const output = count(raw.output_tokens);
   const total = count(raw.total_tokens) || input + output;
   if (!total) return null;
-  const cached = Math.min(input, count(raw.cached_input_tokens));
-  const unknownCache = raw.cached_input_tokens == null ? input : 0;
+  const validCache = Number.isSafeInteger(raw.cached_input_tokens) &&
+    raw.cached_input_tokens >= 0 && raw.cached_input_tokens <= input;
+  const cached = validCache ? raw.cached_input_tokens : 0;
+  const unknownCache = validCache ? 0 : input;
   return {
     total, input, output, cached, unknownCache, uncached: input - cached - unknownCache,
     reasoning: count(raw.reasoning_output_tokens),
@@ -35,13 +37,21 @@ function legacyDelta(info, state) {
   if (!previous) return total;
   if (total.total === previous.total) return null; // repeated rate-limit snapshot
   if (total.total < previous.total) return last ?? total;
-  const delta = { ...total };
-  for (const key of Object.keys(delta)) {
-    if (key === "requests") continue;
-    delta[key] -= previous[key];
-    if (delta[key] < 0) return last ?? total;
+  const increase = total.total - previous.total;
+  const input = total.input - previous.input;
+  const output = total.output - previous.output;
+  // A missing optional counter is not a reset of the entire conversation.
+  // Prefer the per-request breakdown only when it matches the increment.
+  if (last?.total === increase && !last.unknownCache && last.input + last.output === increase) return last;
+  if (input < 0 || output < 0 || input + output > increase) {
+    return last?.total === increase ? last : tokens({ total_tokens: increase });
   }
-  return delta;
+  return tokens({
+    total_tokens: increase, input_tokens: input, output_tokens: output,
+    cached_input_tokens: total.unknownCache || previous.unknownCache ? null : total.cached - previous.cached,
+    cache_write_input_tokens: total.cacheWrite - previous.cacheWrite,
+    reasoning_output_tokens: total.reasoning - previous.reasoning,
+  });
 }
 
 function quotaSnapshot(limits, ms, state, request, recordQuota) {

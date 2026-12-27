@@ -5,6 +5,7 @@ const pending = new Map();
 let messageId = 1;
 let displayMode;
 let ready = false;
+let lastRefresh = 0;
 
 function notify(method, params) {
   window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
@@ -56,7 +57,9 @@ function render(data, initialDays) {
   renderCalendar();
   renderRange();
   renderQuota();
-  const updated = new Date(data.generatedAt).toLocaleTimeString("zh-CN", { hour12: false });
+  renderRemaining();
+  lastRefresh = Date.now();
+  const updated = new Date(data.current?.checkedAt ?? data.generatedAt).toLocaleTimeString("zh-CN", { hour12: false });
   set("#scope", `本机全部项目 · 含归档 · ${compact(summary.sessionCount)} 个会话`);
   set("#status", updated + " 更新");
 }
@@ -89,7 +92,9 @@ async function reload(poll = false) {
         const result = await call("refresh_usage_dashboard", { poll });
         data = result?.structuredContent;
       } else {
-        const response = await fetch(poll ? "usage.json?poll=1" : "usage.json", { cache: "no-store" });
+        const response = await fetch(poll ? "usage.json?poll=1" : "usage.json", {
+          cache: "no-store", signal: AbortSignal.timeout(15000),
+        });
         if (!response.ok) throw new Error("服务不可用");
         data = await response.json();
       }
@@ -97,13 +102,18 @@ async function reload(poll = false) {
         render(data);
         break;
       }
-      const progress = "正在后台汇总 · " + exact(data.files) + " 个文件 · " + Math.round(data.bytes / 1048576) + " MB";
+      const progress = data.readingLimits ? "正在查询账号额度…" :
+        "正在后台汇总 · " + exact(data.files) + " 个文件 · " + Math.round(data.bytes / 1048576) + " MB";
       if (snapshot) set("#status", progress);
       else notice(progress);
       poll = true;
       await new Promise(resolve => setTimeout(resolve, 350));
     }
   } catch {
+    if (snapshot) {
+      snapshot.current = { status: "unavailable", windows: [] };
+      renderRemaining();
+    }
     set("#status", snapshot ? "刷新失败，保留上一次结果" : "读取失败");
     notice(embedded ? "无法连接统计工具。请重新打开插件，或在对话里请求浏览器链接。" :
       "无法连接本机统计服务。若链接已过期，请从 Codex 或命令行重新打开。");
@@ -128,13 +138,17 @@ function schedule() {
   clearInterval(timer);
   if (interval.value === "0") return;
   timer = setInterval(() => {
-    if (snapshot && !document.hidden && tip.hidden && !refresh.disabled) reload();
+    if (!document.hidden && !refresh.disabled && (!embedded || ready || window.openai?.callTool)) reload();
   }, Number(interval.value) * 1000);
 }
 const savedInterval = options.get("refresh") ?? preference("interval");
 if ([...interval.options].some(item => item.value === savedInterval)) interval.value = savedInterval;
 interval.onchange = () => { preference("interval", interval.value); schedule(); };
 schedule();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && snapshot && interval.value !== "0" &&
+      Date.now() - lastRefresh >= Number(interval.value) * 1000) reload();
+});
 
 browser.onclick = async () => {
   browser.disabled = true;
@@ -182,7 +196,7 @@ async function connect() {
   }).observe(document.body);
   try {
     const init = await rpc("ui/initialize", {
-      protocolVersion: "2026-01-26", appInfo: { name: "codex-usage", version: "0.4.1" },
+      protocolVersion: "2026-01-26", appInfo: { name: "codex-usage", version: "0.5.1" },
       appCapabilities: { availableDisplayModes: ["fullscreen", "inline"] },
     });
     context(init.hostContext);

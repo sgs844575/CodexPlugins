@@ -111,6 +111,8 @@ function renderCalendar() {
   const weekday = (new Date(today).getUTCDay() + 6) % 7;
   const start = shiftDate(today, -364 - weekday);
   const heat = $("#heat"), months = $("#months");
+  const scroll = $(".calendar-scroll");
+  const previousLeft = heat.childElementCount ? scroll.scrollLeft : null;
   heat.replaceChildren();
   months.replaceChildren();
   press("#period", period);
@@ -181,7 +183,7 @@ function renderCalendar() {
     next.tabIndex = 0;
     next.focus();
   };
-  $(".calendar-scroll").scrollLeft = heat.scrollWidth;
+  scroll.scrollLeft = previousLeft ?? heat.scrollWidth;
 }
 
 const scroller = $(".calendar-scroll");

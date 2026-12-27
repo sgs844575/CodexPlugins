@@ -1,8 +1,9 @@
 import { createInterface } from "node:readline";
 import { readFile } from "node:fs/promises";
 import { dashboard, launchBrowser, serve } from "./browser.mjs";
-import { compact, convertQuota, quotaPercents, quotaRange, selectRange, shiftDate } from "./metrics.mjs";
+import { compact, convertQuota, quotaPercents, quotaRange, remainingForecast, selectRange, shiftDate } from "./metrics.mjs";
 import { createReader } from "./usage.mjs";
+import { createLimitsClient } from "./limits.mjs";
 
 const { name, version } = JSON.parse(await readFile(new URL("./plugin.json", import.meta.url)));
 const serverInfo = { name, version, title: "Codex 使用统计" };
@@ -27,9 +28,9 @@ const refreshOptions = [0, 10, 30, 60, 300];
 const tools = [
   {
     name: "show_usage_dashboard", title: serverInfo.title,
-    description: "显示本机全部项目和归档的 Codex 统计大屏。今日按小时显示，近 7 日和近 30 日按天显示。",
+    description: "显示本机全部项目和归档的 Codex 统计大屏，使用已登录的 Codex CLI 读取实时额度。今日按小时显示，近 7 日和近 30 日按天显示。",
     inputSchema: schema({ days: { type: "integer", enum: dashboardDays, default: 7 } }),
-    annotations,
+    annotations: { ...annotations, openWorldHint: true },
     _meta: {
       ui: { resourceUri: resource.uri, visibility: ["model", "app"] },
       "openai/ui": { entrypoints: [{ type: "global" }, { type: "thread" }] },
@@ -38,14 +39,23 @@ const tools = [
   },
   {
     name: "refresh_usage_dashboard", title: "刷新统计面板",
-    description: "供面板获取汇总数据或后台索引进度。",
+    description: "供面板刷新本机统计与账号实时额度，或查询后台索引进度。",
     inputSchema: schema({ poll: { type: "boolean" } }),
-    annotations,
+    annotations: { ...annotations, openWorldHint: true },
     _meta: { ui: { visibility: ["app"] } },
   },
   {
+    name: "get_remaining_tokens", title: "估算当前剩余额度可用的 Token",
+    description: "通过已登录的 Codex CLI 读取账号实时额度，按匹配窗口、所选模型和时段命中率估算可用 Token。days 为 1（今日）、7 或 30。不同窗口分开报告，估算不可相加。",
+    inputSchema: schema({
+      days: { type: "integer", enum: dashboardDays, default: 7 },
+      model: { type: "string", description: "模型名。省略时列出匹配的全部模型。" },
+    }),
+    annotations: { ...annotations, openWorldHint: true },
+  },
+  {
     name: "get_quota_stats", title: "查询套餐额度变化",
-    description: "按窗口查询每日、近 7 天或近 30 天的套餐额度变化。points 为观测消耗的百分点。指定 model 和 percent 可按所选时段内该模型的缓存命中率和单模型样本估算可用 Token，含缓存，样本不足为 null。",
+    description: "按窗口查询今日、近 7 天或近 30 天的套餐额度变化，也可指定单日。points 为观测消耗的百分点。指定 model 和 percent 可按所选时段内该模型的缓存命中率和单模型样本估算可用 Token，含缓存，样本不足为 null。",
     inputSchema: schema({
       days: { type: "integer", enum: dashboardDays, default: 7 },
       date: { type: "string", description: "指定最近 30 天内的某个本机日期 YYYY-MM-DD，仅用于单日查询。" },
@@ -75,7 +85,8 @@ const tools = [
   },
 ];
 
-const readUsage = createReader();
+const limits = createLimitsClient();
+const readUsage = createReader(undefined, limits.read);
 let browser;
 async function browserURL() {
   if (!(await browser)?.server.listening) browser = serve(readUsage).catch(error => {
@@ -112,6 +123,29 @@ async function callTool({ name, arguments: args = {} }) {
   if (name === "refresh_usage_dashboard") {
     const data = await readUsage.view(args.poll === true);
     return { content: content(data.loading ? "正在汇总本机记录" : "统计已刷新"), structuredContent: data };
+  }
+  if (name === "get_remaining_tokens") {
+    const { days = 7, model } = args;
+    if (!dashboardDays.includes(days) || (model !== undefined && (typeof model !== "string" || !model.trim()))) {
+      return fail("请选择今日、近 7 天或近 30 天，并使用有效的模型名称。");
+    }
+    const snapshot = await readUsage.current();
+    const { status, checkedAt, windows } = snapshot.current;
+    const result = windows.map(balance => {
+      const { historyIndex, ...limit } = balance;
+      const history = snapshot.quota[historyIndex];
+      const names = model ? [model] : history?.estimates.map(m => m.name) ?? [];
+      return {
+        ...limit, matched: Boolean(history),
+        estimates: names.map(name => remainingForecast(snapshot, balance, days, name)),
+      };
+    });
+    const message = status === "live" ? "已读取账号额度。预计 Token 含缓存输入，不同额度窗口的结果不可相加。" :
+      "暂时无法读取实时额度，未用历史快照推算当前余额。";
+    return { content: content(message), structuredContent: {
+      status, checkedAt: checkedAt ?? null, start: shiftDate(snapshot.today, 1 - days), end: snapshot.today,
+      windows: result, diagnostics: snapshot.diagnostics,
+    } };
   }
   if (name === "get_quota_stats") {
     const { days = args.date ? 1 : 7, date } = args;
@@ -211,11 +245,13 @@ async function stdio() {
       console.log(JSON.stringify({ jsonrpc: "2.0", id: request?.id ?? null, error }));
     }
   }
+  limits.close();
   (await browser)?.server.close();
 }
 
 if (process.argv.includes("--serve") || process.argv.includes("--browser")) {
   const url = await browserURL();
+  (await browser).server.once("close", limits.close);
   console.log(url);
   if (process.argv.includes("--browser") && !await launchBrowser(url)) console.error("请复制上方链接到本机浏览器。");
 } else {

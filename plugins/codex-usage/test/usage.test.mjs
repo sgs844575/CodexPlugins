@@ -102,6 +102,21 @@ test("calendar boundaries, streaks, and bounded view history", async t => {
   assert.equal(view.summary.totals.requests, 6);
 });
 
+test("legacy fields disappearing or resetting cannot re-add cumulative totals", async t => {
+  const { log, read } = fixture(t);
+  writeFileSync(log, tokenCount(usage(100, 75, 10)) +
+    tokenCount({ input_tokens: 180, output_tokens: 20, total_tokens: 200 }) +
+    tokenCount(usage(205, 100, 30), usage(25, 15, 10)));
+  const { summary } = await read();
+  assert.equal(summary.totals.total, 235);
+  assert.equal(summary.totals.input, 205);
+  assert.equal(summary.totals.output, 30);
+  assert.equal(summary.totals.unknownCache, 80);
+  assert.equal(summary.totals.cached, 90);
+  assert.equal(summary.totals.uncached, 35);
+  assert.equal(summary.totals.hitRate, null);
+});
+
 test("hourly totals use local time and survive duplicate, incremental and archived records", async t => {
   const { log, archive, read } = fixture(t);
   const timed = (id, hour, model, value) => {
