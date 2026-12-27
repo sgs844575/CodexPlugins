@@ -167,8 +167,8 @@ function renderTable() {
   const header = element("tr");
   header.append(element("th", "", group === "model" ? "模型" : days === 1 ? "时段" : "日期"));
   for (const [, label] of columns) header.append(element("th", "", label));
-  $("thead").replaceChildren(header);
-  const body = $("tbody");
+  $(".details thead").replaceChildren(header);
+  const body = $(".details tbody");
   body.replaceChildren();
   function row(name, data) {
     const tr = element("tr");
@@ -191,7 +191,7 @@ function renderTable() {
   } else {
     for (const day of [...range.rows].reverse()) body.append(row(day.date, day));
   }
-  $("tfoot").replaceChildren(row("合计", range.totals));
+  $(".details tfoot").replaceChildren(row("合计", range.totals));
 }
 
 function renderRange() {

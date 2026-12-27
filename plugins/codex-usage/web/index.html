@@ -126,6 +126,66 @@
           <div id="ranking"></div>
         </div>
       </section>
+      <section class="card quota" aria-label="套餐额度变化">
+        <div class="heading">
+          <h2>套餐额度变化<small id="quota-kind"></small></h2>
+          <div class="quota-controls">
+            <select id="quota-window" aria-label="额度窗口" hidden></select>
+            <input id="quota-date" aria-label="选择额度日期" type="date" hidden>
+            <div class="switch" id="quota-range" role="group" aria-label="额度统计范围">
+              <button data-value="1" aria-pressed="false">每日</button>
+              <button data-value="7" aria-pressed="true">近 7 天</button>
+              <button data-value="30" aria-pressed="false">近 30 天</button>
+            </div>
+          </div>
+        </div>
+        <p id="quota-empty" class="note" hidden>最近 30 天的本机会话中没有额度快照。记录到额度后，面板会自动显示变化。</p>
+        <div id="quota-body">
+          <div class="quota-grid">
+            <div class="balance">
+              <span id="quota-caption">最近记录的剩余额度</span>
+              <div class="quota-value"><strong id="quota-left"></strong><span id="quota-used"></span></div>
+              <div class="quota-track"><div></div></div>
+              <div class="quota-meta">重置时间 <span id="quota-reset"></span></div>
+              <div class="quota-meta">最近记录 <span id="quota-at"></span></div>
+            </div>
+            <div class="quota-plot">
+              <div class="heading">
+                <div><span>观测消耗</span> <strong id="quota-change"></strong></div>
+                <select id="quota-metric" aria-label="额度图指标">
+                  <option value="points">消耗变化</option>
+                  <option value="remaining">剩余额度</option>
+                </select>
+              </div>
+              <div id="quota-chart" aria-label="额度变化图"></div>
+              <div id="quota-coverage"></div>
+            </div>
+            <div class="conversion">
+              <h3>额度换算 <small id="quota-sample-period"></small></h3>
+              <div class="quota-inputs">
+                <label>模型<select id="quota-model" aria-label="换算模型"></select></label>
+                <label>额度比例<select id="quota-percent" aria-label="换算额度比例"></select></label>
+              </div>
+              <div class="estimate-result" aria-live="polite">
+                <span>预计可用 Token</span><strong id="quota-tokens"></strong>
+              </div>
+              <p id="quota-mix"></p>
+              <p id="quota-estimate-info"></p>
+              <p id="quota-warning" hidden></p>
+            </div>
+          </div>
+          <div class="quota-foot">
+            <span>变化记在后一次快照所在时段，窗口切换时重新起算。估算含缓存输入，实际用量受任务和其他设备影响。</span>
+            <button id="quota-expand" aria-expanded="false" aria-controls="quota-ledger">展开变动明细</button>
+          </div>
+          <div class="table-scroll" id="quota-ledger" hidden>
+            <table>
+              <thead><tr><th>时段</th><th>首次已用</th><th>末次已用</th><th>末次剩余</th><th>消耗（百分点）</th><th>窗口切换</th><th>快照数</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
       <section class="card details">
         <div class="heading">
           <h2>用量明细<small class="period-label"></small></h2>

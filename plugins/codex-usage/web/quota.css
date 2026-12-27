@@ -1,0 +1,73 @@
+.quota > .heading, .quota-controls, .quota-foot, .quota-meta, .quota-value, .estimate-result, .quota-inputs {
+  display: flex; align-items: center; gap: 10px;
+}
+.quota > .heading, .quota-controls, .quota-foot { flex-wrap: wrap }
+.quota-controls { margin-left: auto; justify-content: flex-end }
+.quota select, #quota-date {
+  border: 1px solid #2b4262; background: #0b1729; color: #d9e9fb; height: 31px;
+  padding: 0 8px; border-radius: 7px; font: inherit; font-size: 12px; max-width: 100%; min-width: 0;
+}
+.quota select:hover, #quota-date:hover { border-color: #4e80b2 }
+#quota-window { max-width: min(220px, 100%) }
+#quota-empty { padding: 18px 0 4px }
+.quota-grid {
+  display: grid; grid-template-columns: minmax(205px, .85fr) minmax(300px, 1.65fr) minmax(300px, 1.25fr);
+  margin: 20px 0 16px; gap: 0; color: var(--muted); font-size: 12px;
+}
+.quota-grid > div { min-width: 0 }
+.balance, .quota-plot { padding-right: clamp(14px, 1.8vw, 32px) }
+.quota-plot, .conversion { padding-left: clamp(14px, 1.8vw, 32px); border-left: 1px solid var(--line) }
+.quota-value, .quota-foot, .quota-meta, .estimate-result { justify-content: space-between }
+.quota-value { margin-top: 5px; align-items: baseline; flex-wrap: wrap; gap: 4px }
+#quota-left { font-size: 32px; line-height: 1.25; color: #55ddcb; letter-spacing: -.6px }
+#quota-used, .quota-meta span { color: #c6d8ee }
+.quota-track { height: 6px; margin: 13px 0 17px; background: #273e58; border-radius: 6px; overflow: hidden }
+.quota-track div { height: 100%; background: linear-gradient(90deg, #1697c3, #43debf); border-radius: 6px }
+.quota-meta { margin-top: 8px; flex-wrap: wrap; gap: 2px }
+#quota-change { margin-left: 4px; color: #e6f2ff; font-size: 15px }
+#quota-metric { height: 27px }
+#quota-chart { display: flex; gap: 9px; padding: 13px 0 26px }
+.quota-axis, .quota-bars { height: 83px; display: flex; justify-content: space-between; position: relative }
+.quota-axis { flex-direction: column; text-align: right; font-size: 11px; line-height: 0; flex-shrink: 0 }
+.quota-bars { flex: 1; min-width: 0; background: linear-gradient(to bottom, #273b55 1px, transparent 1px) 0 0/100% 50%; border-bottom: 1px solid #2d405a }
+.quota-bar { height: 100%; display: flex; flex: 1; position: relative; justify-content: center; align-items: end; min-width: 0; outline-offset: 0 }
+.quota-bar:not(:disabled):hover, .quota-bar:focus-visible { background: #519cff18 }
+.quota-bar:disabled { cursor: default }
+.quota-fill { width: 58%; max-width: 26px; min-height: 3px; background: linear-gradient(180deg, #61e1cc, #178eb9); border-radius: 4px 4px 0 0 }
+.quota-bar:hover .quota-fill { filter: brightness(1.2) }
+.quota-gap { width: 48%; max-width: 17px; height: 2px; background: #435875 }
+.quota-tick { position: absolute; top: calc(100% + 5px); color: #91aac8; white-space: nowrap; font-size: 11px }
+.quota-bar:first-child .quota-tick { left: 0 }
+.quota-bar:last-child .quota-tick { right: 0 }
+#quota-coverage { font-size: 11px }
+.conversion h3 { margin: 0; color: #e3f0ff; font-size: 14px; font-weight: 600 }
+.conversion small { margin-left: 6px; font-size: 11px; font-weight: 400; color: var(--muted) }
+.quota-inputs { display: grid; grid-template-columns: minmax(0, 1fr) 90px; margin: 9px 0 }
+.quota-inputs label { display: grid; gap: 3px; min-width: 0 }
+.quota-inputs select { width: 100% }
+#quota-tokens { font-size: 20px; color: #6bc8ff; line-height: 1.3 }
+.conversion p { font-size: 11px; margin-top: 3px; color: #a2b9d5 }
+#quota-warning { color: #ffc782 }
+.quota-foot { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px }
+#quota-expand { color: #78beff }
+#quota-expand:disabled { cursor: default }
+#quota-ledger { max-height: 285px; overflow: auto }
+#quota-ledger thead { position: sticky; top: 0; background: var(--card); z-index: 2 }
+@media(max-width: 970px) {
+  .quota-grid { grid-template-columns: minmax(185px, .85fr) minmax(0, 1.6fr); gap: 16px 0 }
+  .conversion { grid-column: 1/-1; border: 0; border-top: 1px solid var(--line); padding: 14px 0 0 }
+  .quota-inputs { grid-template-columns: minmax(0, 1fr) minmax(100px, .35fr) }
+}
+@media(max-width: 620px) {
+  .quota-grid { grid-template-columns: minmax(0, 1fr); margin-top: 14px }
+  .balance { padding: 0 }
+  .quota-plot { padding: 14px 0 0; border: 0; border-top: 1px solid var(--line) }
+  .quota-controls { width: 100%; margin: 0; justify-content: space-between }
+  #quota-range { flex: 1 }
+  #quota-range button { flex: 1 }
+  .quota-foot { font-size: 11px }
+  #quota-date { padding: 0 3px }
+  #quota-change { font-size: 13px }
+  .quota-inputs { grid-template-columns: minmax(0, 1fr) 78px }
+  .quota > .heading h2 { flex-wrap: wrap }
+}

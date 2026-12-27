@@ -6,6 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import { parentPort, workerData } from "node:worker_threads";
 import { accumulate, counters, overview } from "./metrics.mjs";
 import { durationMs, fingerprint, localDate, parseLog, stamp } from "./parser.mjs";
+import { quotaIndex } from "./quota.mjs";
 
 const { home } = workerData;
 const diagnostics = { files: 0, unreadable: 0, invalidLines: 0, reused: 0, appended: 0, bytes: 0 };
@@ -41,7 +42,7 @@ function openIndex() {
   let db;
   try {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
-    db = new DatabaseSync(join(dir, "v3-" + fingerprint(zone) + ".sqlite"));
+    db = new DatabaseSync(join(dir, "v5-" + fingerprint(zone) + ".sqlite"));
     db.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA cache_size = -32768; BEGIN IMMEDIATE");
     return db;
   } catch {
@@ -68,6 +69,7 @@ function indexFiles(db) {
     CREATE INDEX IF NOT EXISTS event_dates ON events(day, response);
     CREATE TABLE IF NOT EXISTS days(day TEXT PRIMARY KEY, data TEXT, turns TEXT, hours TEXT);
   `);
+  const quota = quotaIndex(db);
   const find = db.prepare("SELECT * FROM files WHERE key=?");
   const add = db.prepare("INSERT INTO files(key) VALUES (?)");
   const update = db.prepare("UPDATE files SET size=?,mtime=?,identity=?,stamp=?,state=? WHERE id=?");
@@ -78,6 +80,7 @@ function indexFiles(db) {
   const rebuild = new Set();
   const missing = new Set(db.prepare("SELECT id FROM files").all().map(row => row.id));
   function forget(id) {
+    quota.forget(id);
     for (const { day } of dates.iterate(id)) rebuild.add(day);
     remove.run(id);
   }
@@ -110,7 +113,7 @@ function indexFiles(db) {
       parseLog(fd, stat.size, state, (date, hour, response, turn, model, usage) => {
         const turnKey = turn ? fingerprint((state.thread ?? key) + turn) : null;
         insert.run(id, response, date, hour, turnKey, model, JSON.stringify(usage));
-      }, progress);
+      }, progress, (ms, reading) => quota.add(id, ms, reading));
       update.run(stat.size, stat.mtimeMs, identity, stamp(fd, stat.size), JSON.stringify(state), id);
       missing.delete(id);
       if (old) missing.delete(old.id);
@@ -134,7 +137,7 @@ function indexFiles(db) {
     }
   }
   for (const id of missing) forget(id);
-  return { cursor, rebuild };
+  return { cursor, rebuild, quota };
 }
 
 function rollup(db, { cursor, rebuild }, today) {
@@ -230,6 +233,7 @@ try {
   const now = new Date();
   rollup(db, changes, localDate(now));
   result = snapshot(db, now);
+  result.quota = changes.quota.snapshot(now);
   db.exec("COMMIT");
 } finally {
   db.close();

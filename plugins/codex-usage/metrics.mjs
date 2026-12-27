@@ -101,3 +101,35 @@ export function overview(days, today) {
   if (prev !== today) currentStreak = 0;
   return { totals, peak, currentStreak, longestStreak, activeDays: days.length };
 }
+
+export const quotaPercents = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+export function convertQuota(model, percent) {
+  if (!quotaPercents.includes(percent)) throw new RangeError("不支持的额度比例");
+  const scale = value => value == null ? null : Math.round(value * percent);
+  const inputTokens = scale(model.inputPerPercent);
+  const cachedTokens = inputTokens == null || model.hitRate == null ? null : Math.round(inputTokens * model.hitRate);
+  return {
+    ...model, percent, totalTokens: scale(model.tokensPerPercent), inputTokens, cachedTokens,
+    uncachedTokens: cachedTokens == null ? null : inputTokens - cachedTokens,
+    outputTokens: scale(model.outputPerPercent),
+  };
+}
+
+// A quota point is one percentage point of one allowance window.
+export function quotaRange(window, end, days) {
+  const start = shiftDate(end, 1 - days);
+  const included = window.days.filter(row => row.date >= start && row.date <= end);
+  const estimates = days === 1 ? included[0]?.estimates : days === 7 ? window.weekEstimates : window.estimates;
+  let points = null, resets = 0, readings = 0;
+  for (const day of included) {
+    if (day.points != null) points = (points ?? 0) + day.points;
+    resets += day.resets;
+    readings += day.readings;
+  }
+  const rows = days === 1 ?
+    Object.entries(included[0]?.hours ?? {}).map(([hour, values]) => ({ hour: Number(hour), ...values })) :
+    included.map(({ hours, estimates, ...day }) => day);
+  return { start, end, daysWithReadings: included.length, readings, resets,
+    points: points == null ? null : Number(points.toFixed(6)), rows, estimates: estimates ?? [] };
+}

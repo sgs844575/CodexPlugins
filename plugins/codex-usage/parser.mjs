@@ -44,7 +44,26 @@ function legacyDelta(info, state) {
   return delta;
 }
 
-function accept(entry, state, emit) {
+function quotaSnapshot(limits, ms, state, request, recordQuota) {
+  if (!limits || !Number.isFinite(ms)) return;
+  const windows = [];
+  for (const slot of ["primary", "secondary"]) {
+    const w = limits[slot];
+    const used = w?.used_percent ?? w?.usedPercent;
+    if (!Number.isFinite(used) || used < 0 || used > 100) continue;
+    const minutes = count(w.window_minutes ?? w.windowDurationMins) || null;
+    const reset = count(w.resets_at ?? w.resetsAt);
+    windows.push({ slot, used, minutes, reset: reset && reset < 1e11 ? reset * 1000 : reset || null });
+  }
+  if (!windows.length) return;
+  const label = value => typeof value === "string" && /^[\w.:-]{1,80}$/.test(value) ? value : null;
+  recordQuota(ms, {
+    account: state.account ?? "local", limit: label(limits.limit_id ?? limits.limitId) ?? "codex",
+    plan: label(limits.plan_type ?? limits.planType), windows, request,
+  });
+}
+
+function accept(entry, state, emit, recordQuota) {
   const { type, payload: p } = entry ?? {};
   if (!p) return;
   const ms = Date.parse(entry.timestamp);
@@ -53,6 +72,8 @@ function accept(entry, state, emit) {
     if (!state.thread) {
       const id = p.id || p.session_id;
       if (id) state.thread = fingerprint(String(id));
+      const account = p.creator_account_id || p.creator_user_id;
+      if (account) state.account = fingerprint(String(account));
       if (p.forked_from_id || p.parent_thread_id) state.forkTime = Date.parse(p.timestamp) || ms;
       if (p.model) state.model = modelName(p.model);
     }
@@ -81,9 +102,16 @@ function accept(entry, state, emit) {
       const elapsed = Number.isFinite(state.started) && ms >= state.started ? ms - state.started : 0;
       state.activeMs += count(p.duration_ms) || elapsed;
       delete state.started;
-    } else if (!state.modern && p.type === "token_count") {
-      // Current logs emit both formats. Prefer individual usage once available.
+    } else if (p.type === "token_count") {
+      // Modern logs report the quota in a second event. Pair it once with
+      // the preceding response, even when a scan ends between the two.
+      if (state.modern) {
+        quotaSnapshot(p.rate_limits ?? p.rateLimits, ms, state, state.pending, recordQuota);
+        delete state.pending;
+        return;
+      }
       usage = legacyDelta(p.info, state);
+      if (!usage) quotaSnapshot(p.rate_limits ?? p.rateLimits, ms, state, null, recordQuota);
     }
   }
   if (!usage) return;
@@ -95,7 +123,13 @@ function accept(entry, state, emit) {
   state.lastUsage = ms;
   const key = p.response_id ? "r:" + p.response_id :
     JSON.stringify([state.thread, ms, state.turn, state.model, usage]);
-  emit(localDate(ms), new Date(ms).getHours(), fingerprint(key), state.turn, state.model ?? "未知模型", usage);
+  const id = fingerprint(key);
+  const model = state.model ?? "未知模型";
+  emit(localDate(ms), new Date(ms).getHours(), id, state.turn, model, usage);
+  const request = { id, model, total: usage.total, input: usage.input, cached: usage.cached,
+    unknownCache: usage.unknownCache, output: usage.output };
+  if (state.modern) state.pending = request;
+  else quotaSnapshot(p.rate_limits ?? p.rateLimits, ms, state, request, recordQuota);
 }
 
 export function durationMs(state) {
@@ -113,7 +147,7 @@ function ignored(buffer) {
 const block = Buffer.allocUnsafe(256 * 1024);
 const lineLimit = 8 * 1024 * 1024;
 
-export function parseLog(fd, end, state, emit, progress) {
+export function parseLog(fd, end, state, emit, progress, recordQuota = () => {}) {
   let start = state.offset;
   let parts = [], length = 0, skip = false;
   for (let pos = start; pos < end;) {
@@ -151,7 +185,7 @@ export function parseLog(fd, end, state, emit, progress) {
             }
             state.invalid++;
           }
-          if (event) accept(event, state, emit);
+          if (event) accept(event, state, emit, recordQuota);
         }
       }
       start = next;

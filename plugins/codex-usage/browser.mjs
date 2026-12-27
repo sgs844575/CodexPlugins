@@ -22,11 +22,11 @@ export async function launchBrowser(url) {
 
 // Assemble one offline document for both the sandboxed MCP App and localhost.
 export async function dashboard() {
-  const [html, css, monitor, icon, ...scripts] = await Promise.all([
-    "web/index.html", "web/style.css", "web/monitor.css", "assets/usage.svg", "metrics.mjs",
-    "web/app.js", "web/charts.js", "web/host.js",
+  const [html, css, monitor, quota, icon, ...scripts] = await Promise.all([
+    "web/index.html", "web/style.css", "web/monitor.css", "web/quota.css", "assets/usage.svg", "metrics.mjs",
+    "web/app.js", "web/charts.js", "web/quota.js", "web/host.js",
   ].map(read));
-  return html.replace("<!--style-->", () => "<style>" + css + monitor + "</style>")
+  return html.replace("<!--style-->", () => "<style>" + css + monitor + quota + "</style>")
     .replace("<!--module-->", () => '<script type="module">' + scripts.join("\n") + "</script>")
     .replace("<!--icon-->", () => '<link rel="icon" href="data:image/svg+xml,' + encodeURIComponent(icon) + '">');
 }

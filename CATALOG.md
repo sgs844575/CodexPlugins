@@ -15,7 +15,7 @@ codex plugin add obsidian@codex-plugins-projects
 
 | 插件与使用说明 | 安装名 | 版本 | 技能数 | 主要用途 | 运行条件 |
 | --- | --- | --- | ---: | --- | --- |
-| [Codex 使用统计](plugins/codex-usage/README.md) | `codex-usage` | 0.3.1 | 1 | 查看今日分时趋势、多日用量、缓存命中率和模型占比 | Node.js 22.13+，支持 Codex 面板与浏览器 |
+| [Codex 使用统计](plugins/codex-usage/README.md) | `codex-usage` | 0.4.1 | 1 | 查看 Token 趋势、缓存、套餐额度变化与各模型可用 Token 估算 | Node.js 22.13+，支持 Codex 面板与浏览器 |
 | [GitHub CLI (Z.ai)](plugins/github/README_CN.md) | `github` | 0.1.4 | 10 | 提交代码并管理 PR、Issue 和 Actions | Git、gh，批量导入 Secrets 还需 Python |
 | [GitLab CLI](plugins/gitlab/CODEX.md) | `gitlab` | 0.1.3 | 3 | 管理合并请求、议题和 CI 流水线 | 本机 Git、glab 和 GitLab 登录 |
 | [阿里云 CLI](plugins/alibaba-cloud-cli/CODEX.md) | `alibaba-cloud-cli` | 0.1.2 | 2 | 核对云账号、地域和资源变更 | 本机 aliyun CLI 及云账号 |

@@ -50,6 +50,10 @@ test("stdio discovery, view, refresh, read-only browser and path rejection", { t
   assert.ok((await call("open_usage_browser", { refreshSeconds: 5 })).isError);
   assert.ok((await call("open_usage_browser", { launch: "yes" })).isError);
   assert.equal((await call("get_usage_stats")).structuredContent.totals.total, 0);
+  assert.deepEqual((await call("get_quota_stats")).structuredContent.windows, []);
+  assert.ok((await call("get_quota_stats", { percent: 15 })).isError);
+  assert.ok((await call("get_quota_stats", { date: "2025-02-31" })).isError);
+  assert.ok((await call("get_quota_stats", { days: 30, date: "2026-12-20" })).isError);
 
   mkdirSync(join(home, "sessions"));
   writeFileSync(join(home, "sessions", "rollout.jsonl"), JSON.stringify({
@@ -88,4 +92,36 @@ test("stdio discovery, view, refresh, read-only browser and path rejection", { t
   assert.equal((await fetch(new URL("/usage.json", url))).status, 404);
   assert.equal((await fetch(url + "usage.json", { method: "POST" })).status, 404);
   assert.equal((await fetch(url + "sessions/rollout.jsonl")).status, 404);
+
+  const time = new Date();
+  time.setHours(0, 0, 0, 0);
+  const log = [1, 2, 3].flatMap((used, i) => [
+    { type: "token_usage_record", timestamp: new Date(+time + i * 10).toISOString(),
+      payload: { model: "demo", response_id: "unique-" + i,
+        usage: { input_tokens: 800, cached_input_tokens: 600, output_tokens: 200 } } },
+    { type: "event_msg", timestamp: new Date(+time + i * 10 + 1).toISOString(), payload: {
+      type: "token_count", rate_limits: { primary: { used_percent: used, window_minutes: 300 } },
+    } },
+  ]);
+  writeFileSync(join(home, "sessions", "limits.jsonl"), log.map(item => JSON.stringify(item)).join("\n"));
+  const quota = (await call("get_quota_stats", { days: 1, model: "demo", percent: 50 })).structuredContent.windows[0];
+  assert.equal(quota.latest.remainingPercent, 97);
+  assert.equal(quota.points, 2);
+  assert.equal(quota.estimates[0].totalTokens, 50000);
+  assert.equal(quota.estimates[0].cachedTokens, 30000);
+  assert.equal(quota.rows.length, 1);
+  assert.equal(quota.rows[0].hour, 0);
+  const yesterday = new Date(time);
+  yesterday.setDate(time.getDate() - 1);
+  const selected = [yesterday.getFullYear(), yesterday.getMonth() + 1, yesterday.getDate()]
+    .map(value => String(value).padStart(2, "0")).join("-");
+  const past = (await call("get_quota_stats", { date: selected, model: "demo" })).structuredContent.windows[0];
+  assert.deepEqual(past.estimates, []);
+  assert.equal(past.latest.weekEstimates, undefined);
+  const week = (await call("get_quota_stats", { days: 7, percent: 10 })).structuredContent.windows[0];
+  assert.equal(week.estimates[0].totalTokens, 10000);
+  assert.equal(week.estimates[0].hitRate, .75);
+  assert.equal(week.rows[0].estimates, undefined);
+  const page = await (await fetch(url + "usage.json")).json();
+  assert.equal(page.quota[0].estimates[0].tokensPerPercent, 1000);
 });

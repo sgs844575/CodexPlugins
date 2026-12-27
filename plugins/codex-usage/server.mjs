@@ -1,7 +1,7 @@
 import { createInterface } from "node:readline";
 import { readFile } from "node:fs/promises";
 import { dashboard, launchBrowser, serve } from "./browser.mjs";
-import { compact, selectRange } from "./metrics.mjs";
+import { compact, convertQuota, quotaPercents, quotaRange, selectRange, shiftDate } from "./metrics.mjs";
 import { createReader } from "./usage.mjs";
 
 const { name, version } = JSON.parse(await readFile(new URL("./plugin.json", import.meta.url)));
@@ -42,6 +42,17 @@ const tools = [
     inputSchema: schema({ poll: { type: "boolean" } }),
     annotations,
     _meta: { ui: { visibility: ["app"] } },
+  },
+  {
+    name: "get_quota_stats", title: "查询套餐额度变化",
+    description: "按窗口查询每日、近 7 天或近 30 天的套餐额度变化。points 为观测消耗的百分点。指定 model 和 percent 可按所选时段内该模型的缓存命中率和单模型样本估算可用 Token，含缓存，样本不足为 null。",
+    inputSchema: schema({
+      days: { type: "integer", enum: dashboardDays, default: 7 },
+      date: { type: "string", description: "指定最近 30 天内的某个本机日期 YYYY-MM-DD，仅用于单日查询。" },
+      percent: { type: "integer", enum: quotaPercents, default: 1 },
+      model: { type: "string", description: "模型名称。不填则返回全部有额度快照的模型。" },
+    }),
+    annotations,
   },
   {
     name: "get_usage_stats", title: "查询 Codex 用量",
@@ -101,6 +112,35 @@ async function callTool({ name, arguments: args = {} }) {
   if (name === "refresh_usage_dashboard") {
     const data = await readUsage.view(args.poll === true);
     return { content: content(data.loading ? "正在汇总本机记录" : "统计已刷新"), structuredContent: data };
+  }
+  if (name === "get_quota_stats") {
+    const { days = args.date ? 1 : 7, date } = args;
+    const { percent = 1, model } = args;
+    if (!quotaPercents.includes(percent) || (model !== undefined && typeof model !== "string")) {
+      return fail("请指定模型名称，并选择 1% 或 10% 至 100% 的整十档位。");
+    }
+    if (!dashboardDays.includes(days) || (date !== undefined && (days !== 1 ||
+        typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        !Number.isFinite(Date.parse(date)) || shiftDate(date, 0) !== date))) {
+      return fail("请选择单日、近 7 天或近 30 天。指定日期时请使用 YYYY-MM-DD。");
+    }
+    const snapshot = await readUsage();
+    if (date && (date > snapshot.today || date < shiftDate(snapshot.today, -29))) {
+      return fail("只能选择最近 30 天内的日期。");
+    }
+    const windows = snapshot.quota.map(window => {
+      const { days: history, estimates: all, weekEstimates, ...latest } = window;
+      const { estimates, ...period } = quotaRange(window, date ?? snapshot.today, days);
+      return {
+        latest, ...period,
+        estimates: estimates.filter(m => !model || m.name === model).map(m => convertQuota(m, percent)),
+      };
+    });
+    const text = windows.length ? "额度来自本机快照，按窗口分别统计。模型估算含缓存输入，受任务和其他设备用量影响。" :
+      "最近 30 天没有可用的套餐额度快照。";
+    return { content: content(text), structuredContent: {
+      windows, generatedAt: snapshot.generatedAt, diagnostics: snapshot.diagnostics,
+    } };
   }
   const { groupBy = "model" } = args;
   const hourly = groupBy === "hour" || groupBy === "hour_model";

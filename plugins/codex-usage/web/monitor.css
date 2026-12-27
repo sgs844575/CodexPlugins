@@ -144,13 +144,14 @@ body.monitor {
 @media (min-width: 1080px) {
   .monitor #report {
     grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
-    grid-template-areas: "stats stats" "heat counts" "line models" "rows rows";
+    grid-template-areas: "stats stats" "heat counts" "line models" "quota quota" "rows rows";
   }
   .monitor .overview { grid-area: stats }
   .monitor .activity { grid-area: heat }
   .monitor .distribution { grid-area: counts }
   .monitor .trend { grid-area: line }
   .monitor .models { grid-area: models }
+  .monitor .quota { grid-area: quota }
   .monitor .details { grid-area: rows }
   .monitor .calendar { min-width: 0 }
 }

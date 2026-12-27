@@ -55,6 +55,7 @@ function render(data, initialDays) {
   renderOverview();
   renderCalendar();
   renderRange();
+  renderQuota();
   const updated = new Date(data.generatedAt).toLocaleTimeString("zh-CN", { hour12: false });
   set("#scope", `本机全部项目 · 含归档 · ${compact(summary.sessionCount)} 个会话`);
   set("#status", updated + " 更新");
@@ -181,7 +182,7 @@ async function connect() {
   }).observe(document.body);
   try {
     const init = await rpc("ui/initialize", {
-      protocolVersion: "2026-01-26", appInfo: { name: "codex-usage", version: "0.3.1" },
+      protocolVersion: "2026-01-26", appInfo: { name: "codex-usage", version: "0.4.1" },
       appCapabilities: { availableDisplayModes: ["fullscreen", "inline"] },
     });
     context(init.hostContext);
